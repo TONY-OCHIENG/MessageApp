@@ -8,6 +8,7 @@ import { userStore } from "../store/userStore"
 
 const Chats = () => {
     const [newChat,setNewChat] = useState<Boolean>(false)
+    const [selectedUser, setSelectedUser] = useState<String>("")
     const [user_id,setuser_id] = useState<String>("")
     const navigate = useNavigate()
     const { authenticateUser } = authStore()
@@ -38,7 +39,9 @@ const Chats = () => {
         getusers(user_id)
     },[user_id,getusers])
 
-
+    const chooseSingleUser = (user_id: String) => {
+        setuser_id(user_id)
+    }
 
     if (checking) return <Loader/>
   return (
@@ -83,8 +86,9 @@ const Chats = () => {
                     {users.length > 0 ? (
                         users.map((item) => (
                         <li
+                            onClick={() => chooseSingleUser(item.user_id)}
                             key={item.user_id}
-                            className="flex items-center gap-2 mb-2 bg-stone-50 p-2 rounded-md cursor-pointer"
+                            className="flex items-center hover:bg-stone-200 gap-2 mb-2 bg-stone-50 p-2 rounded-md cursor-pointer"
                         >
                             <div className="h-10 w-10 flex justify-center items-center rounded-full border overflow-hidden">
                             {item.profile ? (
