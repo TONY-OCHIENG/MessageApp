@@ -39,6 +39,7 @@ export interface UserDetails{
 }
 
 export interface Singleuser{
+    user_id: string,
     firstName: string,
     lastName: string,
     profile: string,
