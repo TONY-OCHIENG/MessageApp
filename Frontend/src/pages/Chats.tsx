@@ -1,4 +1,4 @@
-import { Lock, MessageCircle, Search, User, X } from "lucide-react"
+import { Lock, MessageCircle, Paperclip, Search, Send, User, X } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { authStore } from '../store/authStore'
@@ -66,49 +66,67 @@ const Chats = () => {
            </div>
         </div>
         <div className="w-full h-full">
-         <div className="relative w-full h-full flex justify-center items-center">
-            <div className="flex flex-col items-center">
-                <img src="/chat-app-icon.png" alt="" className="h-40 w-40"/>
-                <h1 className="text-2xl font-extrabold mt-2 text-gray-600">Select a conversation</h1>
-                <p className="text-gray-400 text-sm text-center">Choose a chat from the list and start chatting, or begin a <br /> 
-                  conversation with someone on your team
-                </p>
-                <button onClick={() => setNewChat(!newChat)} className="py-3 px-8 text-sm font-extrabold  rounded-md mt-4 text-white 
-                cursor-pointer bg-indigo-500">Start a new chat</button>
-                <span className="flex gap-2 mt-4 items-center text-xs text-indigo-900 font-extrabold">
-                    <Lock className="text-indigo-600 h-4 w-4"/>
-                    Your conversations are private
-                </span>
+         {
+            selectedUser && selectedUser ?
+            <div className="w-full h-full flex flex-col">
+                <div className="p-2 w-full h-[10vh] bg-white border-b border-b-gray-300 shadow-md"></div>
+                <div className="flex-1 w-full"></div>
+                <div className="p-6 flex gap-4 w-[90%] mx-auto items-center">
+                    <Paperclip className="text-gray-400 cursor-pointer">
+                        <title>upload file</title>
+                    </Paperclip>
+                    <input type="text" placeholder="Type a message..." className=" text-gray-600 text-sm w-full p-3
+                    focus:outline-indigo-500 border border-gray-400 rounded-full"/>
+                    <Send className="h-10 w-10 rounded-full bg-indigo-600 text-white p-2 cursor-pointer">
+                        <title>Send message</title>
+                    </Send>
+                </div>
             </div>
-           <div className={`${newChat ? 'block' : 'hidden'} absolute flex flex-col p-4 bg-white shadow-md rounded-md w-[50%] h-[70vh]`}>
-            <X onClick={() => setNewChat(!newChat)} className="absolute right-5 cursor-pointer text-gray-600 h-5 w-5"/>
-            <hr className="mt-10 text-gray-400"/>
-            <div className="w-full h-[90%] overflow-auto scrollbar-thin mt-4">
-              <ul className="">
-                    {users.length > 0 ? (
-                        users.map((item) => (
-                        <li
-                            onClick={() => chooseSingleUser(item.user_id)}
-                            key={item.user_id}
-                            className="flex items-center hover:bg-stone-200 gap-2 mb-2 bg-stone-50 p-2 rounded-md cursor-pointer"
-                        >
-                            <div className="h-10 w-10 flex justify-center items-center rounded-full border overflow-hidden">
-                            {item.profile ? (
-                                <img src={item.profile} alt="" className="h-full w-full object-cover" />
+           : 
+            <div className="relative w-full h-full flex justify-center items-center">
+                    <div className="flex flex-col items-center">
+                        <img src="/chat-app-icon.png" alt="" className="h-40 w-40"/>
+                        <h1 className="text-2xl font-extrabold mt-2 text-gray-600">Select a conversation</h1>
+                        <p className="text-gray-400 text-sm text-center">Choose a chat from the list and start chatting, or begin a <br /> 
+                        conversation with someone on your team
+                        </p>
+                        <button onClick={() => setNewChat(!newChat)} className="py-3 px-8 text-sm font-extrabold  rounded-md mt-4 text-white 
+                        cursor-pointer bg-indigo-500">Start a new chat</button>
+                        <span className="flex gap-2 mt-4 items-center text-xs text-indigo-900 font-extrabold">
+                            <Lock className="text-indigo-600 h-4 w-4"/>
+                            Your conversations are private
+                        </span>
+                    </div>
+                <div className={`${newChat ? 'block' : 'hidden'} absolute flex flex-col p-4 bg-white shadow-md rounded-md w-[50%] h-[70vh]`}>
+                    <X onClick={() => setNewChat(!newChat)} className="absolute right-5 cursor-pointer text-gray-600 h-5 w-5"/>
+                    <hr className="mt-10 text-gray-400"/>
+                    <div className="w-full h-[90%] overflow-auto scrollbar-thin mt-4">
+                    <ul className="">
+                            {users.length > 0 ? (
+                                users.map((item) => (
+                                <li
+                                    onClick={() => chooseSingleUser(item.user_id)}
+                                    key={item.user_id}
+                                    className="flex items-center hover:bg-stone-200 gap-2 mb-2 bg-stone-50 p-2 rounded-md cursor-pointer"
+                                >
+                                    <div className="h-10 w-10 flex justify-center items-center rounded-full border overflow-hidden">
+                                    {item.profile ? (
+                                        <img src={item.profile} alt="" className="h-full w-full object-cover" />
+                                    ) : (
+                                        <img src="/avatar.png" alt="" className="h-full w-full object-cover" />
+                                    )}
+                                    </div>
+                                    {item.firstName} {item.lastName}
+                                </li>
+                                ))
                             ) : (
-                                <User className="text-indigo-500" />
+                                <div>No Active users</div>
                             )}
-                            </div>
-                            {item.firstName} {item.lastName}
-                        </li>
-                        ))
-                    ) : (
-                        <div>No Active users</div>
-                    )}
-                    </ul>
+                            </ul>
+                    </div>
+                </div>
             </div>
-           </div>
-         </div>
+         }
         </div>           
     </div>
   )
