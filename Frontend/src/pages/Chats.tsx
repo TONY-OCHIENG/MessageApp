@@ -3,16 +3,17 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { authStore } from '../store/authStore'
 import Loader from '../components/Loader'
+import { userStore } from "../store/userStore"
 
 
 const Chats = () => {
     const [newChat,setNewChat] = useState<Boolean>(false)
-    const [user_id,setuser_id] = useState<String | null>(null)
+    const [user_id,setuser_id] = useState<String>("")
     const navigate = useNavigate()
     const { authenticateUser } = authStore()
+    const {users, getusers } = userStore()
     const [checking, setChecking] = useState(true)
     
-
     useEffect(() => {
         let cancelled = false
 
@@ -32,6 +33,12 @@ const Chats = () => {
         cancelled = true
         }
     }, [authenticateUser, navigate])
+
+    useEffect(() => {
+        getusers(user_id)
+    },[user_id,getusers])
+
+
 
     if (checking) return <Loader/>
   return (
