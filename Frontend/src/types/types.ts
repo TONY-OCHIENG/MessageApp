@@ -20,7 +20,7 @@ export interface Response{
 
 export interface ResponseAuth{
   success: boolean,
-  user_id: String
+  user_id: string
 }
 
 export interface Registration{
@@ -52,7 +52,7 @@ export interface User{
     user: Singleuser[],
     loading: boolean,
     error: string | null,
-    getusers: (user_id: String) => Promise<void>,
-    getsingleUser: (user_id: String) => Promise<void>
+    getusers: (user_id: string) => Promise<void>,
+    getsingleUser: (user_id: string) => Promise<void>
 }
 

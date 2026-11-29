@@ -10,8 +10,8 @@ import ChatHeader from "../components/ChatHeader"
 
 const Chats = () => {
     const [newChat, setNewChat] = useState<boolean>(false)
-    const [selectedUser, setSelectedUser] = useState<String | null>(null)
-    const [user_id, setuser_id] = useState<String | null>(null)
+    const [selectedUser, setSelectedUser] = useState<string | null>(null)
+    const [user_id, setuser_id] = useState<string | null>(null)
     const navigate = useNavigate()
     const { authenticateUser } = authStore()
     const { users, getusers, getsingleUser,user, } = userStore()
@@ -99,7 +99,6 @@ const Chats = () => {
                                 firstName={item.firstName}
                                 lastName={item.lastName}
                                 profile={item.profile}
-                                isOnline={item.isOnline}
                                 lastSeen={item.lastSeen}
                             />
                             <div className="flex-1 w-full overflow-y-auto"></div>

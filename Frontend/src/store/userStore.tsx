@@ -9,7 +9,7 @@ export const userStore = create<User>()(
         user:[],
         loading: false,
         error: null,
-        getsingleUser: async (user_id: String) => {
+        getsingleUser: async (user_id: string) => {
             set({loading: true, error: null})
             try {
                 const response = await apiClient.get(`/api/v1/singleUser/${user_id}`)
@@ -26,7 +26,7 @@ export const userStore = create<User>()(
                 set({loading: false})
             }
         },
-        getusers: async (user_id: String) => {
+        getusers: async (user_id: string) => {
             set({loading: true, error: null})
             try {
                 const response = await apiClient.get(`/api/v1/users/${user_id}`)
