@@ -1,4 +1,4 @@
-import { Lock, MessageCircle, Search, X } from "lucide-react"
+import { Lock, MessageCircle, Search, User, X } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { authStore } from '../store/authStore'
@@ -78,7 +78,29 @@ const Chats = () => {
            <div className={`${newChat ? 'block' : 'hidden'} absolute flex flex-col p-4 bg-white shadow-md rounded-md w-[50%] h-[70vh]`}>
             <X onClick={() => setNewChat(!newChat)} className="absolute right-5 cursor-pointer text-gray-600 h-5 w-5"/>
             <hr className="mt-10 text-gray-400"/>
-            <div className="w-full h-[90%] overflow-auto scrollbar-thin mt-4"></div>
+            <div className="w-full h-[90%] overflow-auto scrollbar-thin mt-4">
+              <ul className="">
+                    {users.length > 0 ? (
+                        users.map((item) => (
+                        <li
+                            key={item.user_id}
+                            className="flex items-center gap-2 mb-2 bg-stone-50 p-2 rounded-md cursor-pointer"
+                        >
+                            <div className="h-10 w-10 flex justify-center items-center rounded-full border overflow-hidden">
+                            {item.profile ? (
+                                <img src={item.profile} alt="" className="h-full w-full object-cover" />
+                            ) : (
+                                <User className="text-indigo-500" />
+                            )}
+                            </div>
+                            {item.firstName} {item.lastName}
+                        </li>
+                        ))
+                    ) : (
+                        <div>No Active users</div>
+                    )}
+                    </ul>
+            </div>
            </div>
          </div>
         </div>           
