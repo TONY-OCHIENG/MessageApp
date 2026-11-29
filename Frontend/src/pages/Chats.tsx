@@ -14,7 +14,7 @@ const Chats = () => {
     const [user_id, setuser_id] = useState<String | null>(null)
     const navigate = useNavigate()
     const { authenticateUser } = authStore()
-    const { users, getusers } = userStore()
+    const { users, getusers, getsingleUser,user, } = userStore()
     const [checking, setChecking] = useState(true)
 
     useEffect(() => {
@@ -37,15 +37,20 @@ const Chats = () => {
         }
     }, [authenticateUser, navigate])
 
-    useEffect(() => {
-        // wait until we know who the logged-in user is
-        if (user_id) getusers(user_id)
-    }, [user_id, getusers])
-
     const chooseSingleUser = (id: string) => {
         setSelectedUser(id)
         setNewChat(false)
     }
+
+    useEffect(() => {
+        // wait until we know who the logged-in user is
+        if (user_id) getusers(user_id)
+        if(selectedUser) getsingleUser(selectedUser)
+    }, [user_id, getusers,getsingleUser,selectedUser])
+
+    console.log(user)
+
+    
 
     const handleSendMessage = async ({ text, files }: { text: string; files: File[] }) => {
         if (!selectedUser || !user_id) return
