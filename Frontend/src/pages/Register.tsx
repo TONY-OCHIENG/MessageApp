@@ -1,11 +1,11 @@
 import { Eye, EyeOff, Loader } from 'lucide-react'
-import { useState, type ChangeEvent } from 'react'
+import { useEffect, useState, type ChangeEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { RegistrationDetails } from '../types/types'
 import { authStore } from '../store/authStore'
 import toast from 'react-hot-toast'
 const Register = () => {
-    const { registerAccount,loader } = authStore()
+    const { registerAccount,loader,authenticateUser } = authStore()
     const [showpassword,setshowPassword] = useState<Boolean>(false)
     const [isChecked,setIschecked] = useState<boolean>(false)
     const navigate = useNavigate()
@@ -15,7 +15,33 @@ const Register = () => {
         email:"",
         password:"",
         confirmPassword:""
-    })  
+    })   
+      
+      const [checking, setChecking] = useState(true)
+      const [userId, setUserId] = useState<String | null>(null)
+    
+      useEffect(() => {
+        let cancelled = false
+    
+        const handleAuthentication = async () => {
+          const { success, user_id } = await authenticateUser()
+          if (cancelled) return
+          if (success) {
+            setUserId(user_id)
+            navigate("/")
+          } else {
+            navigate('/register')
+          }
+          setChecking(false)
+        }
+    
+        handleAuthentication()
+        return () => {
+          cancelled = true
+        }
+      }, [authenticateUser, navigate])
+    
+      if (checking) return <Loader/>
 
     const handleValueChange = (event: ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target
