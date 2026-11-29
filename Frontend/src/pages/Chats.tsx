@@ -93,18 +93,19 @@ const Chats = () => {
             </div>
             <div className="w-full h-full">
                 {
-                    selectedUser ?
+                    user.length > 0 ? user.map((item) => (
                         <div className="w-full h-full flex flex-col">
                              <ChatHeader
-                                firstName={selectedUser.firstName}
-                                lastName={selectedUser.lastName}
-                                profile={selectedUser.profile}
-                                isOnline={selectedUser.isOnline}
-                                lastSeen={selectedUser.lastSeen}
+                                firstName={item.firstName}
+                                lastName={item.lastName}
+                                profile={item.profile}
+                                isOnline={item.isOnline}
+                                lastSeen={item.lastSeen}
                             />
                             <div className="flex-1 w-full overflow-y-auto"></div>
                             <MessageInput onSend={handleSendMessage} />
                         </div>
+                    ))                        
                         :
                         <div className="relative w-full h-full flex justify-center items-center">
                             <div className="flex flex-col items-center">
