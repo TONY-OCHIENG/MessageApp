@@ -9,7 +9,23 @@ export const userStore = create<User>()(
         user:[],
         loading: false,
         error: null,
-        getsingleUser: async (user_id: String) => {},
+        getsingleUser: async (user_id: String) => {
+            set({loading: true, error: null})
+            try {
+                const response = await apiClient.get(`/api/v1/singleUser/${user_id}`)
+                const { success, result, message} = await response.data
+                if (success) {
+                    set({loading: false, user: result})
+                } else {
+                    set({loading: false, error: message,user: []})
+                }                
+            } catch (error) {
+                console.log("Error in getsingleUser",error)
+                set({user: []})                
+            } finally{
+                set({loading: false})
+            }
+        },
         getusers: async (user_id: String) => {
             set({loading: true, error: null})
             try {
