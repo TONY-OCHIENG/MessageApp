@@ -6,8 +6,10 @@ import { apiClient } from "../lib/ClientURL";
 export const userStore = create<User>()(
     devtools((set) => ({
         users: [],
+        user:[],
         loading: false,
         error: null,
+        getsingleUser: async (user_id: String) => {},
         getusers: async (user_id: String) => {
             set({loading: true, error: null})
             try {
