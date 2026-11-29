@@ -20,7 +20,11 @@ export const getusers = (request,response) => {
 export const getSingleuser = (request,response) => {
     const { id } = request.params
     try {
-        
+        const singleUser = "SELECT firstName,lastName,lastSeen,profile FROM users WHERE user_id = ?"
+        database.query(singleUser,[id],(error,result) => {
+            if (error) return response.status(500).json({success: false, message: "Internal server error"})
+            
+        })        
     } catch (error) {
         console.log("Error in getSingleuser controller ",error.message)
         return response.status(500).json({success: false, message: "Internal server error"})
