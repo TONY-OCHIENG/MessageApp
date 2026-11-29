@@ -38,10 +38,20 @@ export interface UserDetails{
     user_id: string,
 }
 
+export interface Singleuser{
+    firstName: string,
+    lastName: string,
+    profile: string,
+    lastSeen: string,
+    isOnline: boolean
+}
+
 export interface User{
     users: UserDetails[],
+    user: Singleuser[],
     loading: boolean,
     error: string | null,
-    getusers: (user_id: String) => Promise<void>
+    getusers: (user_id: String) => Promise<void>,
+    getsingleUser: (user_id: String) => Promise<void>
 }
 
