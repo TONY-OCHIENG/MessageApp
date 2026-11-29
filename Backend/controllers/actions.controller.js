@@ -20,7 +20,7 @@ export const getusers = (request,response) => {
 export const getSingleuser = (request,response) => {
     const { id } = request.params
     try {
-        const singleUser = "SELECT firstName,lastName,lastSeen,profile FROM users WHERE user_id = ?"
+        const singleUser = "SELECT user_id,firstName,lastName,lastSeen,profile FROM users WHERE user_id = ?"
         database.query(singleUser,[id],(error,result) => {
             if (error) return response.status(500).json({success: false, message: "Internal server error"})
             if (result.length > 0) {
