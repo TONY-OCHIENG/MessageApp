@@ -40,8 +40,10 @@ const Chats = () => {
     },[user_id,getusers])
 
     const chooseSingleUser = (user_id: String) => {
-        setuser_id(user_id)
+        setSelectedUser(user_id)
     }
+
+    console.log(selectedUser)
 
     if (checking) return <Loader/>
   return (
