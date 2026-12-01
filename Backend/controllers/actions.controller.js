@@ -34,3 +34,16 @@ export const getSingleuser = (request,response) => {
         return response.status(500).json({success: false, message: "Internal server error"})
     }
 }
+
+export const message = (request,response) => {
+    const { id } = request.params
+    const { reciever_id,text} = request.body
+    const { file } = request.filename
+
+    try {
+        
+    } catch (error) {
+        console.log("Error in message controller ",error.message)
+        return response.status(500).json({success: false, message: "Internal server error"})
+    }
+}
