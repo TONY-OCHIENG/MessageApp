@@ -40,6 +40,10 @@ export const message = (request,response) => {
     const { reciever_id,text} = request.body
     const { file } = request.filename
 
+    if (!id || !reciever_id) {
+        return response.status(400).json({success: false, message: "An error occured"})
+    }
+
     try {
         const addMessage = "INSERT INTO message(sender_id,reciever_id,text,file) VALUES(?,?,?,?)"
         database.query(addMessage,[id,reciever_id,text,file],(error,result) => {
