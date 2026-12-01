@@ -47,9 +47,6 @@ const Chats = () => {
         if (user_id) getusers(user_id)
         if(selectedUser) getsingleUser(selectedUser)
     }, [user_id, getusers,getsingleUser,selectedUser])
-
-    console.log(user)
-
     
 
     const handleSendMessage = async ({ text, files }: { text: string; files: File[] }) => {
@@ -114,7 +111,7 @@ const Chats = () => {
                                     conversation with someone on your team
                                 </p>
                                 <button onClick={() => setNewChat(!newChat)} className="py-3 px-8 text-sm font-extrabold  rounded-md mt-4 text-white 
-                        cursor-pointer bg-indigo-500">Start a new chat</button>
+                                  cursor-pointer bg-indigo-500">Start a new chat</button>
                                 <span className="flex gap-2 mt-4 items-center text-xs text-indigo-900 font-extrabold">
                                     <Lock className="text-indigo-600 h-4 w-4" />
                                     Your conversations are private
