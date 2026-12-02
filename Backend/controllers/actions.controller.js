@@ -41,7 +41,7 @@ export const message = (request,response) => {
     const { file } = request.filename
 
     if (!id || !reciever_id) {
-        return response.status(400).json({success: false, message: "An error occured"})
+        return response.status(400).json({success: false, message: "Both sender and reciever id are required"})
     }
 
     try {
