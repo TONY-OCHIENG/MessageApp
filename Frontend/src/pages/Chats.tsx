@@ -56,9 +56,8 @@ const Chats = () => {
 
         const formData = new FormData()
         formData.append("receiver_id", selectedUser)
-        formData.append("text", text)
-        files.forEach((file) => formData.append("files", file))
-
+        formData.append("message", text)
+        files.forEach((file) => formData.append("images", file))
         // Adjust the URL to match your backend route.
         // Don't set Content-Type yourself; the browser adds the multipart boundary.
        await sendMessage(user_id,formData)
