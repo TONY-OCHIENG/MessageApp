@@ -6,6 +6,7 @@ import Loader from '../components/Loader'
 import { userStore } from "../store/userStore"
 import MessageInput from "../components/MessageInput"
 import ChatHeader from "../components/ChatHeader"
+import { useMessage } from "../store/messageStore"
 
 
 const Chats = () => {
@@ -16,6 +17,7 @@ const Chats = () => {
     const { authenticateUser } = authStore()
     const { users, getusers, getsingleUser,user, } = userStore()
     const [checking, setChecking] = useState(true)
+    const { sendMessage } = useMessage()
 
     useEffect(() => {
         let cancelled = false
