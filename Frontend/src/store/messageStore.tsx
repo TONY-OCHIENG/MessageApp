@@ -9,7 +9,8 @@ export const useMessage = create<MessageAction>()(
     devtools((set) => ({
         sendMessage: async (user_id: String, message: FormData): Promise<void> => {
             try {
-                 await apiClient.post(`/api/v1/message/${user_id}`,message)
+                 const res = await apiClient.post(`/api/v1/message/${user_id}`,message)
+                 console.log(res)
             } catch (error) {
                  const message = axios.isAxiosError(error)
                     ? error.response?.data?.message ?? 'Message failed'

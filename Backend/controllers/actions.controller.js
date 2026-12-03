@@ -40,6 +40,8 @@ export const message = (request,response) => {
     const { reciever_id,text} = request.body
     const { file } = request.filename
 
+    console.log(id,reciever_id,text,file)
+
     if (!id || !reciever_id) {
         return response.status(400).json({success: false, message: "Both sender and reciever id are required"})
     }
