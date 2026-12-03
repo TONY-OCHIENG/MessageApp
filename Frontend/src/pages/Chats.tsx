@@ -55,19 +55,13 @@ const Chats = () => {
         if (!selectedUser || !user_id) return
 
         const formData = new FormData()
-        formData.append("sender_id", user_id)
         formData.append("receiver_id", selectedUser)
         formData.append("text", text)
         files.forEach((file) => formData.append("files", file))
 
         // Adjust the URL to match your backend route.
         // Don't set Content-Type yourself; the browser adds the multipart boundary.
-        const res = await fetch("/api/messages", {
-            method: "POST",
-            body: formData,
-            credentials: "include",
-        })
-        if (!res.ok) throw new Error("Failed to send message") // MessageInput shows the error
+       await sendMessage(user_id,formData)
     }
 
     if (checking) return <Loader />
