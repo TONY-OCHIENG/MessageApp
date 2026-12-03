@@ -56,3 +56,13 @@ export interface User{
     getsingleUser: (user_id: string) => Promise<void>
 }
 
+export interface Message{
+    message: string,
+    image: string,
+    reciever_id: string
+}
+
+export interface MessageAction{
+    sendMessage: (sender_id: String,message: Message[]) => Promise<void>
+}
+
