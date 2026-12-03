@@ -56,12 +56,8 @@ export interface User{
     getsingleUser: (user_id: string) => Promise<void>
 }
 
-interface Message {
-  message: string;
-  image: File | null;
-  reciever_id: number; // or string
-}
+
 export interface MessageAction{
-    sendMessage: (sender_id: String,message: Message) => Promise<void>
+    sendMessage: (sender_id: String,message: FormData) => Promise<void>
 }
 
