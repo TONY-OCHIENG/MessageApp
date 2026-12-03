@@ -63,6 +63,6 @@ export interface Message{
 }
 
 export interface MessageAction{
-    sendMessage: (sender_id: String,message: Message[]) => Promise<void>
+    sendMessage: (sender_id: String,message: Message) => Promise<void>
 }
 
