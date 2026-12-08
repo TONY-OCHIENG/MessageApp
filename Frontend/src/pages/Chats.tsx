@@ -52,7 +52,6 @@ const Chats = () => {
 
     useEffect(() => {
         if (!user_id || !selectedUser) return;
-
         getMessage(user_id, selectedUser);
     }, [user_id, selectedUser]);
         
