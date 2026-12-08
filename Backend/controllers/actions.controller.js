@@ -66,22 +66,24 @@ export const getMessages = (request,response) => {
     }
 
     try {
-           const query = `
+        const messages = `
             SELECT id, sender_id, receiver_id, text, file, is_read, created_at
             FROM messages
             WHERE (sender_id = ? AND receiver_id = ?)
-               OR (sender_id = ? AND receiver_id = ?)
+            OR (sender_id = ? AND receiver_id = ?)
             ORDER BY created_at ASC
-          `
-          database.query(query[id,receiver_id],(error, result) => {
-            if (error) return response.status(500).json({success: false, message: "Internal server error"})
-                return response.status(200).json({
-                 success: true,
-                 result: result
-                })
-          })
+        `;
+
+        database.query(messages, [id, receiver_id, receiver_id, id], (error, result) => {
+            if (error) {
+                console.log("Error in getMessage query ", error.message);
+                return response.status(500).json({ success: false, message: "Internal server error" });
+            }
+
+            return response.status(200).json({ success: true, result: result });
+        });
     } catch (error) {
-        console.log("Error in getMessage Controller ", error.message)
-        return response.success(500).json({success: false, message: "Internal server error"})
+        console.log("Error in getMessage Controller ", error.message);
+        return response.status(500).json({ success: false, message: "Internal server error" });
     }
 }
