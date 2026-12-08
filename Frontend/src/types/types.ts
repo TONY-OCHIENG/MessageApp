@@ -57,6 +57,8 @@ export interface User{
 }
 
 export interface Message {
+    sender_id: string,
+    reciever_id: string,
     text: string,   // can be null in the DB
     file: string,   // can be null in the DB
     created_at: string,

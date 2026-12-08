@@ -7,12 +7,13 @@ import { userStore } from "../store/userStore"
 import MessageInput from "../components/MessageInput"
 import ChatHeader from "../components/ChatHeader"
 import { useMessage } from "../store/messageStore"
+import ChatSection from "../components/ChatSection"
 
 
 const Chats = () => {
     const [newChat, setNewChat] = useState<boolean>(false)
-    const [selectedUser, setSelectedUser] = useState<string | null>(null)
-    const [user_id, setuser_id] = useState<string | null>(null)
+    const [selectedUser, setSelectedUser] = useState<string>("")
+    const [user_id, setuser_id] = useState<string>("")
     const navigate = useNavigate()
     const { authenticateUser } = authStore()
     const { users, getusers, getsingleUser,user, } = userStore()
@@ -96,7 +97,10 @@ const Chats = () => {
                                 profile={item.profile}
                                 lastSeen={item.lastSeen}
                             />
-                            <div className="flex-1 w-full overflow-y-auto"></div>
+                            <div className="flex-1 w-full overflow-y-auto">
+                                
+                             <ChatSection userId={user_id} receiverId={selectedUser} />
+                            </div>
                             <MessageInput onSend={handleSendMessage} />
                         </div>
                     ))                        

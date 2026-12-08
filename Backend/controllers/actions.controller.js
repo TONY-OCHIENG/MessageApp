@@ -60,14 +60,13 @@ export const message = (request,response) => {
 export const getMessages = (request,response) => {
     const { id } = request.params
     const { receiver_id } = request.query
-    console.log(id,receiver_id)
     if (!id || !receiver_id) {
         return response.status(400).json({success: false, message: "Error occured"})
     }
 
     try {
         const messages = `
-            SELECT text, file, is_read, created_at
+            SELECT sender_id, receiver_id, text, file, is_read, created_at
             FROM messages
             WHERE (sender_id = ? AND receiver_id = ?)
             OR (sender_id = ? AND receiver_id = ?)
