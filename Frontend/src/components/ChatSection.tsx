@@ -25,11 +25,10 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
         bottomRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [message]);
 
-    console.log(message)
     return (
         <section className="mt-10 flex h-full w-full flex-col">
             {/* messages */}
-            <div className="p-15">
+            <div className="p-15 py-20">
               
                 {message.map((m) => {
                     const mine = String(m.sender_id) === String(userId);
@@ -38,7 +37,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
                             <div
                                 className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${
                                     mine
-                                        ? "rounded-br-sm bg-indigo-600 text-white"
+                                        ? "rounded-br-sm bg-indigo-600 text-white mb-4"
                                         : "rounded-bl-sm bg-gray-100 text-gray-900 mb-4"
                                 }`}
                             >
