@@ -120,7 +120,7 @@ export default function MessageInput({ onSend }: MessageInputProps) {
 
   return (
     <div
-      className="p-6 bg-white"
+      className="p-6 bg-white bottom-0 fixed w-[75%]"
       onDragOver={(e) => {
         e.preventDefault();
         setDragging(true);

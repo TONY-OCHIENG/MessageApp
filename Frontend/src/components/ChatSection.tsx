@@ -5,6 +5,7 @@ interface ChatSectionProps {
     userId: string;     // logged-in user (sender)
     receiverId: string; // user you are chatting with
 }
+const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
 
 const isImage = (name: string) => /\.(png|jpe?g|gif|webp)$/i.test(name);
 
@@ -26,9 +27,9 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
 
     console.log(message)
     return (
-        <section className="flex h-full w-full flex-col bg-white">
+        <section className="mt-10 flex h-full w-full flex-col bg-stone-200 overflow-y-auto">
             {/* messages */}
-            <div className="flex-1 space-y-2 w-full h-full overflow-y-auto p-4">
+            <div className=" p-15">
               
                 {message.map((m) => {
                     const mine = String(m.sender_id) === String(userId);
@@ -37,14 +38,14 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
                             <div
                                 className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${
                                     mine
-                                        ? "rounded-br-sm bg-blue-600 text-white"
+                                        ? "rounded-br-sm bg-indigo-600 text-white"
                                         : "rounded-bl-sm bg-gray-100 text-gray-900"
                                 }`}
                             >
                                 {m.file &&
                                     (isImage(m.file) ? (
                                         <img
-                                            src={`http://localhost:5000/images/${m.file}`}
+                                            src={`${FILE_BASE_URL}/images/${m.file}`}
                                             alt="attachment"
                                             className="mb-1 max-h-60 rounded-lg"
                                         />

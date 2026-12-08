@@ -90,15 +90,14 @@ const Chats = () => {
             <div className="w-full h-full">
                 {
                     user.length > 0 ? user.map((item) => (
-                        <div className="w-full h-full flex flex-col">
+                        <div className="w-full h-full flex flex-col overflow-y-hidden">
                              <ChatHeader
                                 firstName={item.firstName}
                                 lastName={item.lastName}
                                 profile={item.profile}
                                 lastSeen={item.lastSeen}
                             />
-                            <div className="flex-1 w-full overflow-y-auto">
-                                
+                            <div className="flex-1 w-full h-[50%] bg-amber-400 overflow-y-auto">                                
                              <ChatSection userId={user_id} receiverId={selectedUser} />
                             </div>
                             <MessageInput onSend={handleSendMessage} />

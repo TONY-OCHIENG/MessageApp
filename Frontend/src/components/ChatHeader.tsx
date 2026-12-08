@@ -37,7 +37,7 @@ export default function ChatHeader({
   lastSeen,
 }: ChatHeaderProps) {
   return (
-    <div className="flex h-[10vh] w-full items-center gap-3 border-b border-b-gray-300 bg-white p-2 px-4 shadow-md">
+    <div className="flex h-[10vh] fixed w-full items-center gap-3 border-b border-b-gray-300 bg-white p-2 px-4 shadow-md">
       <div className="relative shrink-0">
         <div className="h-11 w-11 overflow-hidden rounded-full border">
           <img
