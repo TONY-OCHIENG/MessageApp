@@ -56,14 +56,14 @@ export interface User{
     getsingleUser: (user_id: string) => Promise<void>
 }
 
-export interface Message{
-    text: string,
-    file: string,
-    created_at: string,
-    is_read: boolean
+export interface Message {
+    text: string | null;   // can be null in the DB
+    file: string | null;   // can be null in the DB
+    created_at: string;
+    is_read: boolean;
 }
-
 export interface MessageAction{
     sendMessage: (sender_id: String,message: FormData) => Promise<void>
+    getMessage: (sender_id: string, receiver_id: string) => Promise<void>;
 }
 
