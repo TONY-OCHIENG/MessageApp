@@ -5,5 +5,5 @@ import { upload } from '../lib/multer.js'
 const actionRoutes = express.Router()
 actionRoutes.get("/users/:id",getusers)
 actionRoutes.get("/singleUser/:id",getSingleuser)
-actionRoutes.post("/message/:id",upload.single('file'),message)
+actionRoutes.post("/message/:id",upload.single('filename'),message)
 export default actionRoutes
