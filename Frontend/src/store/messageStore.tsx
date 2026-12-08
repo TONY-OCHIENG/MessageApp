@@ -25,7 +25,8 @@ export const useMessage = create<MessageAction>()(
                 const response = await apiClient.get(`/api/v1/getMessage/${sender_id}`, {
                     params: { receiver_id },
                 });
-                set({ message: response.data.data });
+                const { result } = await response.data
+                set({ message: result });
             } catch (error) {
                 console.error("Failed to get messages", error);
                 set({ message: [] });
