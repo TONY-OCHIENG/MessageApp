@@ -14,6 +14,7 @@ app.use(cors({
 }))
 app.use("/api/v1",authRouter)
 app.use("/api/v1",actionRoutes)
+app.use(express.static('Backend/public'))
 
 app.listen(process.env.PORT,() => {
     console.log("Server is running")

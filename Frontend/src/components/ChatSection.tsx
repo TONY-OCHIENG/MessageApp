@@ -24,6 +24,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
         bottomRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [message]);
 
+    console.log(message)
     return (
         <section className="flex h-full w-full flex-col bg-white">
             {/* messages */}
@@ -43,7 +44,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
                                 {m.file &&
                                     (isImage(m.file) ? (
                                         <img
-                                            src={`/uploads/${m.file}`}
+                                            src={`http://localhost:5000/images/${m.file}`}
                                             alt="attachment"
                                             className="mb-1 max-h-60 rounded-lg"
                                         />
