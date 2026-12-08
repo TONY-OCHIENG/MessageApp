@@ -27,9 +27,9 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
 
     console.log(message)
     return (
-        <section className="mt-10 flex h-full w-full flex-col bg-stone-200 overflow-y-auto">
+        <section className="mt-10 flex h-full w-full flex-col">
             {/* messages */}
-            <div className=" p-15">
+            <div className="p-15">
               
                 {message.map((m) => {
                     const mine = String(m.sender_id) === String(userId);

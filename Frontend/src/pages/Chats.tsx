@@ -97,7 +97,7 @@ const Chats = () => {
                                 profile={item.profile}
                                 lastSeen={item.lastSeen}
                             />
-                            <div className="flex-1 w-full h-[50%] bg-amber-400 overflow-y-auto">                                
+                            <div className="flex-1 w-full h-[50%] bg-stone-200 scrollbar-none overflow-y-auto">                                
                              <ChatSection userId={user_id} receiverId={selectedUser} />
                             </div>
                             <MessageInput onSend={handleSendMessage} />
