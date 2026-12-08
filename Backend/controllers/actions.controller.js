@@ -56,3 +56,18 @@ export const message = (request,response) => {
         return response.status(500).json({success: false, message: "Internal server error"})
     }
 }
+
+export const getMessages = (request,response) => {
+    const { id } = request.params
+    const { receiver_id } = request.body
+
+    if (!id || !receiver_id) {
+        return response.status(400).json({success: false, message: "Error occured"})
+    }
+
+    try {
+        
+    } catch (error) {
+        console.log("Error in getMessage Controller ", error.message)
+    }
+}
