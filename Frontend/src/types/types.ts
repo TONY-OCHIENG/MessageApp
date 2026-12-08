@@ -57,10 +57,10 @@ export interface User{
 }
 
 export interface Message {
-    text: string | null;   // can be null in the DB
-    file: string | null;   // can be null in the DB
-    created_at: string;
-    is_read: boolean;
+    text: string,   // can be null in the DB
+    file: string,   // can be null in the DB
+    created_at: string,
+    is_read: boolean,
 }
 export interface MessageAction{
     message: Message[],
