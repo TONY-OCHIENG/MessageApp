@@ -73,7 +73,10 @@ export const getMessages = (request,response) => {
                OR (sender_id = ? AND receiver_id = ?)
             ORDER BY created_at ASC
           `
-          
+          database.query(query[id,receiver_id],(error, result) => {
+            if (error) return response.status(500).json({success: false, message: "Internal server error"})
+                
+          })
     } catch (error) {
         console.log("Error in getMessage Controller ", error.message)
         return response.success(500).json({success: false, message: "Internal server error"})
