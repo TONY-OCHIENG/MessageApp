@@ -63,6 +63,7 @@ export interface Message {
     is_read: boolean;
 }
 export interface MessageAction{
+    message: Message[],
     sendMessage: (sender_id: String,message: FormData) => Promise<void>
     getMessage: (sender_id: string, receiver_id: string) => Promise<void>;
 }

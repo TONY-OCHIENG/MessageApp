@@ -7,6 +7,7 @@ import { apiClient } from "../lib/ClientURL";
 
 export const useMessage = create<MessageAction>()(
     devtools((set) => ({
+        message: [],
         sendMessage: async (user_id: String, message: FormData): Promise<void> => {
             try {
                  const response = await apiClient.post(`/api/v1/message/${user_id}`,message)
@@ -18,6 +19,12 @@ export const useMessage = create<MessageAction>()(
                     : 'Something went wrong'
                 toast.error(message)
             }            
+        },
+        getMessage: async (sender_id: String, reciever_id: String): Promise<void> => {
+            const response = await apiClient.get(`/api/v1/getMessage/${sender_id}`,{
+                params: {reciever_id}})
+            const { result } = await response.data
+            set({message: result})
         }
     }))
 )
