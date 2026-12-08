@@ -38,7 +38,8 @@ export const getSingleuser = (request,response) => {
 export const message = (request,response) => {
     const { id } = request.params
     const { reciever_id,text} = request.body
-    const { filename } = request.file
+    // const { filename } = request.file
+    const filename = ""
 
     console.log(id,reciever_id,text,filename)
 
@@ -48,7 +49,7 @@ export const message = (request,response) => {
 
     try {
         const addMessage = "INSERT INTO message(sender_id,reciever_id,text,file) VALUES(?,?,?,?)"
-        database.query(addMessage,[id,reciever_id,text,file],(error,result) => {
+        database.query(addMessage,[id,reciever_id,text,filename],(error,result) => {
             if (error) return response.status(500).json({success: false, message: "Internal server error"})
             return response.status(200).json({success: true, message: "Message sent"})
         })
