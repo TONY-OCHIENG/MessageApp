@@ -20,11 +20,18 @@ export const useMessage = create<MessageAction>()(
                 toast.error(message)
             }            
         },
-        getMessage: async (sender_id: String, reciever_id: String): Promise<void> => {
-            const response = await apiClient.get(`/api/v1/getMessage/${sender_id}`,{
-                params: {reciever_id}})
-            const { result } = await response.data
-            set({message: result})
-        }
+        getMessage: async (sender_id: string, receiver_id: string): Promise<void> => {
+            try {
+                const response = await apiClient.get(`/api/v1/getMessage/${sender_id}`, {
+                    params: { receiver_id },
+                });
+                set({ message: response.data.data });
+            } catch (error) {
+                console.error("Failed to get messages", error);
+                set({ message: [] });
+            } finally {
+                set({ message: [] });
+            }
+        },
     }))
 )

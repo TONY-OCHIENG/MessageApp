@@ -60,7 +60,7 @@ export const message = (request,response) => {
 export const getMessages = (request,response) => {
     const { id } = request.params
     const { receiver_id } = request.query
-
+    console.log(id,receiver_id)
     if (!id || !receiver_id) {
         return response.status(400).json({success: false, message: "Error occured"})
     }
