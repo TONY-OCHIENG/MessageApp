@@ -40,8 +40,6 @@ export const message = (request,response) => {
     const { receiver_id,text} = request.body
     const filename = request.file?.filename ?? null   
 
-    console.log(id,receiver_id,text,filename)
-
     if (!id || !receiver_id) {
         return response.status(400).json({success: false, message: "Both sender and reciever id are required"})
     }
@@ -49,7 +47,6 @@ export const message = (request,response) => {
     try {
         const addMessage = "INSERT INTO messages(sender_id,receiver_id,text,file) VALUES(?,?,?,?)"
         database.query(addMessage,[id,receiver_id,text,filename],(error,result) => {
-            console.log(error)
             if (error) return response.status(500).json({success: false, message: "Internal server error"})
             return response.status(200).json({success: true, message: "Message sent"})
         })
