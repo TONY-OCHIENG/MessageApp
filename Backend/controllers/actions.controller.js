@@ -77,7 +77,7 @@ export const getMessages = (request,response) => {
             if (error) return response.status(500).json({success: false, message: "Internal server error"})
                 return response.status(200).json({
                  success: true,
-                 message: result
+                 result: result
                 })
           })
     } catch (error) {
