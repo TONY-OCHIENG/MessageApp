@@ -67,7 +67,7 @@ export const getMessages = (request,response) => {
 
     try {
         const messages = `
-            SELECT id, sender_id, receiver_id, text, file, is_read, created_at
+            SELECT text, file, is_read, created_at
             FROM messages
             WHERE (sender_id = ? AND receiver_id = ?)
             OR (sender_id = ? AND receiver_id = ?)
