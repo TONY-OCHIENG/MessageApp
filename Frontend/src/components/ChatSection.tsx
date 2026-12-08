@@ -39,7 +39,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
                                 className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${
                                     mine
                                         ? "rounded-br-sm bg-indigo-600 text-white"
-                                        : "rounded-bl-sm bg-gray-100 text-gray-900"
+                                        : "rounded-bl-sm bg-gray-100 text-gray-900 mb-4"
                                 }`}
                             >
                                 {m.file &&

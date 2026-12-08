@@ -34,7 +34,7 @@ const Chat = () => {
 
   if (checking) return <Loader/>
   return (
-    <div className='flex bg-stone-100'>
+    <div className='flex overflow-hidden bg-stone-100'>
       <div className='relative bg-white flex items-center gap-5 flex-col p-4 h-[100vh] w-[6%] border-r border-r-gray-200'>
         <MessageCircle className='text-indigo-600 cursor-pointer mt-4 h-10 w-10 bg-indigo-200 p-2 rounded-md'>
           <title>Chats</title>
