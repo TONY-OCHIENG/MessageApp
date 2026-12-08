@@ -30,8 +30,6 @@ export const useMessage = create<MessageAction>()(
             } catch (error) {
                 console.error("Failed to get messages", error);
                 set({ message: [] });
-            } finally {
-                set({ message: [] });
             }
         },
     }))

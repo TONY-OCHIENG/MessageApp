@@ -54,7 +54,6 @@ const Chats = () => {
         if (!user_id || !selectedUser) return;
         getMessage(user_id, selectedUser);
     }, [user_id, selectedUser]);
-        
     console.log(message)
     const handleSendMessage = async ({ text, files }: { text: string; files: File[] }) => {
         if (!selectedUser || !user_id) return
