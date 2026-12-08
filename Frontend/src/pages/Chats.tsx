@@ -17,7 +17,7 @@ const Chats = () => {
     const { authenticateUser } = authStore()
     const { users, getusers, getsingleUser,user, } = userStore()
     const [checking, setChecking] = useState(true)
-    const { sendMessage } = useMessage()
+    const { sendMessage ,getMessage,message} = useMessage()
 
     useEffect(() => {
         let cancelled = false
@@ -49,8 +49,14 @@ const Chats = () => {
         if (user_id) getusers(user_id)
         if(selectedUser) getsingleUser(selectedUser)
     }, [user_id, getusers,getsingleUser,selectedUser])
-    
 
+    useEffect(() => {
+        if (!user_id || !selectedUser) return;
+
+        getMessage(user_id, selectedUser);
+    }, [user_id, selectedUser]);
+        
+    console.log(message)
     const handleSendMessage = async ({ text, files }: { text: string; files: File[] }) => {
         if (!selectedUser || !user_id) return
         const formData = new FormData()
