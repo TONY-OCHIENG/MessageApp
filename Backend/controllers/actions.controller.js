@@ -75,7 +75,10 @@ export const getMessages = (request,response) => {
           `
           database.query(query[id,receiver_id],(error, result) => {
             if (error) return response.status(500).json({success: false, message: "Internal server error"})
-                
+                return response.status(200).json({
+                 success: true,
+                 message: result
+                })
           })
     } catch (error) {
         console.log("Error in getMessage Controller ", error.message)
