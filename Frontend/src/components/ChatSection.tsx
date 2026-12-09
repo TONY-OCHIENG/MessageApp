@@ -29,7 +29,6 @@ const getDateLabel = (dateStr: string) => {
 
 const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
     const { message, getMessage } = useMessage();
-
     const bottomRef = useRef<HTMLDivElement>(null);
 
     // load the conversation whenever the chat partner changes
@@ -48,9 +47,18 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
             {/* messages */}
             <div className="p-15 py-20">
               
-                {message.map((m) => {
+                {message.map((m,i) => {
                     const mine = String(m.sender_id) === String(userId);
+                    const showDate = i === 0 || !isSameDay(message[i - 1].created_at, m.created_at)
                     return (
+                        <div>
+                             {showDate && (
+                                    <div className="my-3 flex justify-center">
+                                        <span className="rounded-full bg-gray-200 px-3 py-1 text-xs text-gray-600">
+                                            {getDateLabel(m.created_at)}
+                                        </span>
+                                    </div>
+                             )}
                         <div key={m.reciever_id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                             <div
                                 className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${
@@ -92,6 +100,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
                                 </span>
                             </div>
                         </div>
+                    </div>
                     );
                 })}
                 <div ref={bottomRef} />
