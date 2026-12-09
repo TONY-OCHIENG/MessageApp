@@ -45,8 +45,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
     return (
         <section className="mt-10 flex h-full w-full flex-col">
             {/* messages */}
-            <div className="p-15 py-20">
-              
+            <div className="p-15 py-20">              
                 {message.map((m,i) => {
                     const mine = String(m.sender_id) === String(userId);
                     const showDate = i === 0 || !isSameDay(message[i - 1].created_at, m.created_at)
