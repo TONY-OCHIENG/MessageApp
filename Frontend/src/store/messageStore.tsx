@@ -8,6 +8,17 @@ import { apiClient } from "../lib/ClientURL";
 export const useMessage = create<MessageAction>()(
     devtools((set) => ({
         message: [],
+        chats: [],
+        chatList: async (user_id: String): Promise<void> => {
+            try {
+                const response = await apiClient.get(`/api/v1/chatList/${user_id}`)
+                const { result } = await response.data
+                set({chats: result})
+            } catch (error) {
+                console.error("Failed to get chats", error);
+                set({ message: [] });
+            }
+        },
         sendMessage: async (user_id: String, message: FormData): Promise<void> => {
             try {
                  const response = await apiClient.post(`/api/v1/message/${user_id}`,message)
