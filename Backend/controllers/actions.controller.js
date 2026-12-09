@@ -86,3 +86,17 @@ export const getMessages = (request,response) => {
         return response.status(500).json({ success: false, message: "Internal server error" });
     }
 }
+
+export const getChatList = (request,response) => {
+    const { id } = request.params
+    if (!id) {
+        return response.status(400).json({success: false, message: "Id is required"})
+    }
+
+    try {
+        
+    } catch (error) {
+        console.log("Error in chat list controller ", error.message)
+        return response.status(500).json({success: false, message: "Internal server error"})
+    }
+}
