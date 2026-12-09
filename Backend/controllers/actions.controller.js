@@ -101,15 +101,23 @@ export const getChatList = (request,response) => {
                 SUM(m.is_read = FALSE) AS unread,
                 (SELECT t.text
                     FROM messages t
-                    WHERE t.sender_id = 1
+                    WHERE t.sender_id = ?
                     AND t.receiver_id = m.receiver_id
                     ORDER BY t.created_at DESC, t.id DESC
                     LIMIT 1) AS last_text
             FROM messages m
             JOIN users ON users.user_id = m.receiver_id
-            WHERE m.sender_id = 1
+            WHERE m.sender_id = ?
             GROUP BY m.receiver_id, users.profile        
-        `        
+        `   
+        database.query(chatList,[id], (error,result) => {
+            if (error) return response.status(500).json({success: false, message: "Internal server error"})
+            if (result.length > 0) {
+                return response.status(200).json({success: true, result: result})
+            } else {
+                return response.status(404).json({success: false, result: result})
+            }
+        })     
     } catch (error) {
         console.log("Error in chat list controller ", error.message)
         return response.status(500).json({success: false, message: "Internal server error"})
