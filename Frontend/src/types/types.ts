@@ -64,9 +64,19 @@ export interface Message {
     created_at: string,
     is_read: boolean,
 }
+export interface Chats{
+    receiver_id: string,
+    profile: string,
+    unread: string,
+    last_text: string
+}
 export interface MessageAction{
     message: Message[],
+    chats: Chats[],
+    chatList: (sender_id: String) => Promise<void>,
     sendMessage: (sender_id: String,message: FormData) => Promise<void>
     getMessage: (sender_id: string, receiver_id: string) => Promise<void>;
 }
+
+
 
