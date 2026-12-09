@@ -9,6 +9,24 @@ const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:500
 
 const isImage = (name: string) => /\.(png|jpe?g|gif|webp)$/i.test(name);
 
+const startOfDay = (d: Date) =>
+    new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+
+const isSameDay = (a: string, b: string) =>
+    startOfDay(new Date(a)) === startOfDay(new Date(b));
+
+const getDateLabel = (dateStr: string) => {
+    const date = new Date(dateStr);
+    const diffDays = Math.round(
+        (startOfDay(new Date()) - startOfDay(date)) / 86400000
+    );
+
+    if (diffDays === 0) return "Today";
+    if (diffDays === 1) return "Yesterday";
+    if (diffDays < 7) return date.toLocaleDateString([], { weekday: "long" }); // e.g. "Monday"
+    return date.toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" });
+};
+
 const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
     const { message, getMessage } = useMessage();
 
