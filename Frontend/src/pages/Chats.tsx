@@ -46,11 +46,9 @@ const Chats = () => {
     }
 
     useEffect(() => {
+        chatList(user_id)
         // wait until we know who the logged-in user is
-        if (user_id){
-            getusers(user_id) 
-            chatList(user_id)
-        } 
+        if (user_id) getusers(user_id)
         if(selectedUser) getsingleUser(selectedUser)
     }, [user_id, getusers,getsingleUser,selectedUser])
 

@@ -90,9 +90,6 @@ export const getMessages = (request,response) => {
 export const getChatList = (request,response) => {
     const { id } = request.params
 
-    if (!id) {
-        return response.status(400).json({success: false, message: "Id is required"})
-    }
 
     try {
         const chatList = `
@@ -110,7 +107,7 @@ export const getChatList = (request,response) => {
             WHERE m.sender_id = ?
             GROUP BY m.receiver_id, users.profile        
         `   
-        database.query(chatList,[id], (error,result) => {
+        database.query(chatList,[id,id], (error,result) => {
             if (error) return response.status(500).json({success: false, message: "Internal server error"})
             if (result.length > 0) {
                 return response.status(200).json({success: true, result: result})

@@ -12,8 +12,8 @@ export const useMessage = create<MessageAction>()(
         chatList: async (user_id: String): Promise<void> => {
             try {
                 const response = await apiClient.get(`/api/v1/chatList/${user_id}`)
-                const { result } = await response.data
                 console.log(response)
+                const { result } = await response.data
                 set({chats: result})
             } catch (error) {
                 console.error("Failed to get chats", error);
