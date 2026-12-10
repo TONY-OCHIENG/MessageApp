@@ -94,6 +94,8 @@ export const getChatList = (request,response) => {
     try {
         const chatList = `
             SELECT users.user_id,
+                users.firstName,
+                users.lastName,
                 users.profile,
                 last_msg.text       AS last_text,
                 last_msg.created_at AS last_time,
