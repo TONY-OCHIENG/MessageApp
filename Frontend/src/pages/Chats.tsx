@@ -15,7 +15,6 @@ const Chats = () => {
     const [newChat, setNewChat] = useState<boolean>(false)
     const [selectedUser, setSelectedUser] = useState<string>("")
     const [user_id, setuser_id] = useState<string>("")
-    const [backgroundColor,setBackgroundColor] = useState<string>("")
     const navigate = useNavigate()
     const { authenticateUser } = authStore()
     const { users, getusers, getsingleUser,user, } = userStore()
@@ -88,25 +87,38 @@ const Chats = () => {
                     </div>
                 </div>
                 <div className="p-2 h-full w-full overflow-auto scrollbar-none">
-                    <ul>
-                        {
-                            chats.map((chat) => (
-                                <li className={` flex gap-2 mb-3 hover:bg-indigo-100 items-center cursor-pointer p-1 w-full bg-stone-100 rounded-md`} key={chat.user_id} onClick={() => setSelectedUser(chat.user_id)}>
-                                   <div className="h-10 w-10 rounded-full">
-                                    <img src={chat.profile === null ? '/avatar.png' : `${FILE_BASE_URL}/images/${chat.profile}`} alt="" className="w-full h-full object-cover"/>
-                                   </div>
-                                   <div className="flex flex-col w-[75%]">
-                                    <div className="flex justify-between items-center ">
-                                        <h1 className="text-xs">{chat.firstName} {chat.lastName}</h1>
-                                        <h1 className="text-xs">
-                                        {new Date(chat.last_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                                        </h1>
+                  <ul>
+                        {chats.map((chat) => {
+                            const isSelected = String(selectedUser) === String(chat.user_id);
+
+                            return (
+                                <li
+                                    key={chat.user_id}
+                                    onClick={() => setSelectedUser(String(chat.user_id))}
+                                    className={`${isSelected ? "bg-amber-200" : "hover:bg-indigo-100"} mb-3 flex w-full cursor-pointer items-center gap-2 rounded-md p-1`}
+                                >
+                                    <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full">
+                                        <img
+                                            src={chat.profile ? `${FILE_BASE_URL}/images/${encodeURIComponent(chat.profile)}` : "/avatar.png"}
+                                            alt=""
+                                            className="h-full w-full object-cover"
+                                        />
                                     </div>
-                                   </div>
+
+                                    <div className="flex min-w-0 flex-1 flex-col">
+                                        <div className="flex items-center justify-between">
+                                            <h1 className="truncate text-xs font-medium">
+                                                {chat.firstName} {chat.lastName}
+                                            </h1>
+                                            <span className="ml-2 shrink-0 text-xs text-gray-600">
+                                                {new Date(chat.last_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                                            </span>
+                                        </div>
+                                    </div>
                                 </li>
-                            ))
-                        }
-                    </ul>
+                            );
+                        })}
+</ul>
                 </div>
             </div>
             <div className="w-full h-full">
