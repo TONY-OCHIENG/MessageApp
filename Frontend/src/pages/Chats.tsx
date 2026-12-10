@@ -114,7 +114,7 @@ const Chats = () => {
                                             </span>
                                         </div>
                                         <div className="flex items-center justify-between">
-                                            <p className="w-full text-sm font-light">{chat.last_text}</p>
+                                            <p className="w-full text-sm font-light truncate ">{chat.last_text}</p>
                                             <div className={`${chat.unread ? 'block' : 'hidden'} flex justify-center items-center text-white text-sm p-2 h-4 w-4 rounded-full bg-indigo-500`} >
                                                 {chat.unread}
                                             </div>

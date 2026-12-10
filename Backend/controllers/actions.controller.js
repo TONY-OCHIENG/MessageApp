@@ -89,8 +89,6 @@ export const getMessages = (request,response) => {
 
 export const getChatList = (request,response) => {
     const { id } = request.params
-
-
     try {
         const chatList = `
             SELECT users.user_id,
