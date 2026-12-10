@@ -66,7 +66,6 @@ const Chats = () => {
         // Don't set Content-Type yourself; the browser adds the multipart boundary.
        await sendMessage(user_id,formData)
     }
-    console.log(chats)
     if (checking) return <Loader />
     return (
         <div className="flex h-full w-[100%]">
@@ -86,6 +85,7 @@ const Chats = () => {
                         <button className="p-1 rounded-full px-5 border border-gray-400 cursor-pointer">Read</button>
                     </div>
                 </div>
+                <div className="p-2 h-full w-full overflow-auto scrollbar-none"></div>
             </div>
             <div className="w-full h-full">
                 {
