@@ -15,6 +15,7 @@ const Chats = () => {
     const [newChat, setNewChat] = useState<boolean>(false)
     const [selectedUser, setSelectedUser] = useState<string>("")
     const [user_id, setuser_id] = useState<string>("")
+    const [backgroundColor,setBackgroundColor] = useState<string>("")
     const navigate = useNavigate()
     const { authenticateUser } = authStore()
     const { users, getusers, getsingleUser,user, } = userStore()
@@ -90,7 +91,7 @@ const Chats = () => {
                     <ul>
                         {
                             chats.map((chat) => (
-                                <li className="flex gap-2 mb-3 hover:bg-indigo-100 items-center cursor-pointer p-1 w-full bg-stone-100 rounded-md" key={chat.user_id} onClick={() => setSelectedUser(chat.user_id)}>
+                                <li className={` flex gap-2 mb-3 hover:bg-indigo-100 items-center cursor-pointer p-1 w-full bg-stone-100 rounded-md`} key={chat.user_id} onClick={() => setSelectedUser(chat.user_id)}>
                                    <div className="h-10 w-10 rounded-full">
                                     <img src={chat.profile === null ? '/avatar.png' : `${FILE_BASE_URL}/images/${chat.profile}`} alt="" className="w-full h-full object-cover"/>
                                    </div>
