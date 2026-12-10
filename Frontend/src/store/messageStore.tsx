@@ -13,6 +13,7 @@ export const useMessage = create<MessageAction>()(
             try {
                 const response = await apiClient.get(`/api/v1/chatList/${user_id}`)
                 const { result } = await response.data
+                console.log(response)
                 set({chats: result})
             } catch (error) {
                 console.error("Failed to get chats", error);

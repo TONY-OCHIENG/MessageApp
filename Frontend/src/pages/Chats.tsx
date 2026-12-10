@@ -18,7 +18,7 @@ const Chats = () => {
     const { authenticateUser } = authStore()
     const { users, getusers, getsingleUser,user, } = userStore()
     const [checking, setChecking] = useState(true)
-    const { sendMessage ,getMessage,message} = useMessage()
+    const { sendMessage ,getMessage,chatList,chats} = useMessage()
 
     useEffect(() => {
         let cancelled = false
@@ -47,7 +47,10 @@ const Chats = () => {
 
     useEffect(() => {
         // wait until we know who the logged-in user is
-        if (user_id) getusers(user_id)
+        if (user_id){
+            getusers(user_id) 
+            chatList(user_id)
+        } 
         if(selectedUser) getsingleUser(selectedUser)
     }, [user_id, getusers,getsingleUser,selectedUser])
 
@@ -55,7 +58,6 @@ const Chats = () => {
         if (!user_id || !selectedUser) return;
         getMessage(user_id, selectedUser);
     }, [user_id, selectedUser]);
-    console.log(message)
     const handleSendMessage = async ({ text, files }: { text: string; files: File[] }) => {
         if (!selectedUser || !user_id) return
         const formData = new FormData()
@@ -66,7 +68,7 @@ const Chats = () => {
         // Don't set Content-Type yourself; the browser adds the multipart boundary.
        await sendMessage(user_id,formData)
     }
-
+    console.log(chats)
     if (checking) return <Loader />
     return (
         <div className="flex h-full w-[100%]">
@@ -83,7 +85,7 @@ const Chats = () => {
                     <div className="flex gap-2 flex-1 flex-col lg:flex-row text-sm text-gray-600 mt-3">
                         <button className="p-1 rounded-full px-5 bg-indigo-200 cursor-pointer">All</button>
                         <button className="p-1 rounded-full px-5 border border-gray-400 cursor-pointer">Unread</button>
-                        <button className="p-1 rounded-full px-5 border border-gray-400 cursor-pointer">Favourites</button>
+                        <button className="p-1 rounded-full px-5 border border-gray-400 cursor-pointer">Read</button>
                     </div>
                 </div>
             </div>
