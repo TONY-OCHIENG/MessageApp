@@ -90,12 +90,11 @@ const Chats = () => {
                   <ul>
                         {chats.map((chat) => {
                             const isSelected = String(selectedUser) === String(chat.user_id);
-
                             return (
                                 <li
                                     key={chat.user_id}
                                     onClick={() => setSelectedUser(String(chat.user_id))}
-                                    className={`${isSelected ? "bg-amber-200" : "hover:bg-indigo-100"} mb-3 flex w-full cursor-pointer items-center gap-2 rounded-md p-1`}
+                                    className={`${isSelected ? "bg-indigo-200" : "hover:bg-indigo-100 bg-stone-50"} mb-3 flex w-full cursor-pointer items-center gap-2 rounded-md p-1`}
                                 >
                                     <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full">
                                         <img
@@ -107,18 +106,24 @@ const Chats = () => {
 
                                     <div className="flex min-w-0 flex-1 flex-col">
                                         <div className="flex items-center justify-between">
-                                            <h1 className="truncate text-xs font-medium">
+                                            <h1 className="truncate text-xs  font-extrabold">
                                                 {chat.firstName} {chat.lastName}
                                             </h1>
                                             <span className="ml-2 shrink-0 text-xs text-gray-600">
                                                 {new Date(chat.last_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                                             </span>
                                         </div>
+                                        <div className="flex items-center justify-between">
+                                            <p className="w-full text-sm font-light">{chat.last_text}</p>
+                                            <div className={`${chat.unread ? 'block' : 'hidden'} flex justify-center items-center text-white text-sm p-2 h-4 w-4 rounded-full bg-indigo-500`} >
+                                                {chat.unread}
+                                            </div>
+                                        </div>
                                     </div>
                                 </li>
                             );
                         })}
-</ul>
+                    </ul>
                 </div>
             </div>
             <div className="w-full h-full">
