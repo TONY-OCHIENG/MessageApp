@@ -9,6 +9,7 @@ import ChatHeader from "../components/ChatHeader"
 import { useMessage } from "../store/messageStore"
 import ChatSection from "../components/ChatSection"
 
+const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
 
 const Chats = () => {
     const [newChat, setNewChat] = useState<boolean>(false)
@@ -67,6 +68,7 @@ const Chats = () => {
        await sendMessage(user_id,formData)
     }
     if (checking) return <Loader />
+    {new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
     return (
         <div className="flex h-full w-[100%]">
             <div className=" w-[20%] flex flex-col bg-white border-r border-r-gray-200">
@@ -86,19 +88,17 @@ const Chats = () => {
                     </div>
                 </div>
                 <div className="p-2 h-full w-full overflow-auto scrollbar-none">
-                    {chats.map((chat) => (
-                        <button key={chat.receiver_id} onClick={() => setSelectedUser(chat.receiver_id)}
-                                className="flex w-full items-center gap-3 p-3 text-left hover:bg-gray-50">
-                            <div className="min-w-0 flex-1">
-                                <div className="flex justify-between">
-                                    <span className="font-medium">{chat.profile}</span>
-                                    <span className="text-xs text-gray-500">
-                                        {new Date(chat.last_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                                    </span>
-                                </div>
-                            </div>
-                        </button>
-                    ))}
+                    <ul>
+                        {
+                            chats.map((chat) => (
+                                <li className="flex gap-2 mb-3" key={chat.receiver_id} onClick={() => setSelectedUser(chat.receiver_id)}>
+                                   <div className="h-10 w-10 shadow-md rounded-full">
+                                    <img src={chat.profile === null ? '/avatar.png' : `${FILE_BASE_URL}/images/${chat.profile}`} alt="" className="w-full h-full object-cover"/>
+                                   </div>
+                                </li>
+                            ))
+                        }
+                    </ul>
                 </div>
             </div>
             <div className="w-full h-full">
