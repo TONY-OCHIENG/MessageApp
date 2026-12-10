@@ -65,6 +65,8 @@ export interface Message {
     is_read: boolean,
 }
 export interface Chats{
+    firstName: string,
+    lastName: string,
     receiver_id: string,
     profile: string,
     unread: string,

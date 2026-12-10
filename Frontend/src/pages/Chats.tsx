@@ -85,7 +85,21 @@ const Chats = () => {
                         <button className="p-1 rounded-full px-5 border border-gray-400 cursor-pointer">Read</button>
                     </div>
                 </div>
-                <div className="p-2 h-full w-full overflow-auto scrollbar-none"></div>
+                <div className="p-2 h-full w-full overflow-auto scrollbar-none">
+                    {chats.map((chat) => (
+                        <button key={chat.receiver_id} onClick={() => setSelectedUser(chat.receiver_id)}
+                                className="flex w-full items-center gap-3 p-3 text-left hover:bg-gray-50">
+                            <div className="min-w-0 flex-1">
+                                <div className="flex justify-between">
+                                    <span className="font-medium">{chat.profile}</span>
+                                    <span className="text-xs text-gray-500">
+                                        {new Date(chat.last_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                                    </span>
+                                </div>
+                            </div>
+                        </button>
+                    ))}
+                </div>
             </div>
             <div className="w-full h-full">
                 {
