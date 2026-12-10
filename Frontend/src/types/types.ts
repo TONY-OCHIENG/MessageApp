@@ -67,7 +67,7 @@ export interface Message {
 export interface Chats{
     firstName: string,
     lastName: string,
-    receiver_id: string,
+    user_id: string,
     profile: string,
     unread: string,
     last_text: string,

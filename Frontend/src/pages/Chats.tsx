@@ -68,7 +68,6 @@ const Chats = () => {
        await sendMessage(user_id,formData)
     }
     if (checking) return <Loader />
-    {new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
     return (
         <div className="flex h-full w-[100%]">
             <div className=" w-[20%] flex flex-col bg-white border-r border-r-gray-200">
@@ -91,9 +90,17 @@ const Chats = () => {
                     <ul>
                         {
                             chats.map((chat) => (
-                                <li className="flex gap-2 mb-3" key={chat.receiver_id} onClick={() => setSelectedUser(chat.receiver_id)}>
-                                   <div className="h-10 w-10 shadow-md rounded-full">
+                                <li className="flex gap-2 mb-3 hover:bg-indigo-100 items-center cursor-pointer p-1 w-full bg-stone-100 rounded-md" key={chat.user_id} onClick={() => setSelectedUser(chat.user_id)}>
+                                   <div className="h-10 w-10 rounded-full">
                                     <img src={chat.profile === null ? '/avatar.png' : `${FILE_BASE_URL}/images/${chat.profile}`} alt="" className="w-full h-full object-cover"/>
+                                   </div>
+                                   <div className="flex flex-col w-[75%]">
+                                    <div className="flex justify-between items-center ">
+                                        <h1 className="text-xs">{chat.firstName} {chat.lastName}</h1>
+                                        <h1 className="text-xs">
+                                        {new Date(chat.last_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                                        </h1>
+                                    </div>
                                    </div>
                                 </li>
                             ))
