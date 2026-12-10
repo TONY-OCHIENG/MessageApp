@@ -68,7 +68,8 @@ export interface Chats{
     receiver_id: string,
     profile: string,
     unread: string,
-    last_text: string
+    last_text: string,
+    last_time: string 
 }
 export interface MessageAction{
     message: Message[],
