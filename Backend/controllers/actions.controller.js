@@ -96,23 +96,27 @@ export const getChatList = (request,response) => {
                 users.lastName,
                 users.profile,
                 last_msg.text       AS last_text,
+                last_msg.file       AS last_file,
+                last_msg.sender_id  AS last_sender_id,
                 last_msg.created_at AS last_time,
                 (SELECT COUNT(*)
                     FROM messages
-                    WHERE sender_id = ?
-                    AND receiver_id = users.user_id
+                    WHERE sender_id = users.user_id
+                    AND receiver_id = ?
                     AND is_read = FALSE) AS unread
             FROM users
             JOIN messages last_msg ON last_msg.id = (
                 SELECT t.id
                 FROM messages t
-                WHERE t.sender_id = ? AND t.receiver_id = users.user_id
+                WHERE (t.sender_id = ? AND t.receiver_id = users.user_id)
+                OR (t.sender_id = users.user_id AND t.receiver_id = ?)
                 ORDER BY t.created_at DESC, t.id DESC
                 LIMIT 1
             )
-            ORDER BY last_msg.created_at DESC     
+            WHERE users.user_id <> ?
+            ORDER BY last_msg.created_at DESC  
         `   
-        database.query(chatList,[id,id], (error,result) => {
+        database.query(chatList,[id,id,id,id], (error,result) => {
             if (error) return response.status(500).json({success: false, message: "Internal server error"})
             if (result.length > 0) {
                 return response.status(200).json({success: true, result: result})
