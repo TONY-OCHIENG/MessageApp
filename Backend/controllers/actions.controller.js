@@ -36,31 +36,50 @@ export const getSingleuser = (request,response) => {
     }
 }
 
-export const message = (request,response) => {
-    const { id } = request.params
-    const { receiver_id,text} = request.body
-    const filename = request.file?.filename ?? null   
+export const message = (request, response) => {
+    const { id } = request.params;
+    const { receiver_id, text } = request.body;
+    const filename = request.file?.filename ?? null;
 
     if (!id || !receiver_id) {
-        return response.status(400).json({success: false, message: "Both sender and reciever id are required"})
+        return response
+        .status(400)
+        .json({ success: false, message: "Both sender and receiver id are required" });
     }
 
-    try {
-        const addMessage = "INSERT INTO messages(sender_id,receiver_id,text,file) VALUES(?,?,?,?)"
-        database.query(addMessage,[id,receiver_id,text,filename],(error,result) => {
-            if (error) return response.status(500).json({success: false, message: "Internal server error"})
-            return response.status(200).json({success: true, message: "Message sent"})
-        })
-        
-        const recieverID = getReceiverSocketId(receiver_id)
-        if(recieverID) {
-            io.to(recieverID).emit('newMessage',text)
+    const addMessage =
+        "INSERT INTO messages(sender_id, receiver_id, text, file) VALUES(?,?,?,?)";
+
+    database.query(addMessage, [id, receiver_id, text, filename], (error, result) => {
+        if (error) {
+            console.log("Error in message controller", error.message);
+            return response.status(500).json({ success: false, message: "Internal server error" });
         }
-    } catch (error) {
-        console.log("Error in message controller ",error.message)
-        return response.status(500).json({success: false, message: "Internal server error"})
-    }
-}
+
+        // Build the object the client expects
+        const newMessage = {
+            // match whatever key your Chats type uses
+            sender_id: id,
+            receiver_id,
+            text,
+            file: filename,
+            createdAt: new Date().toISOString(),
+        };
+
+        // Emit to the receiver
+        const receiverSocketId = getReceiverSocketId(receiver_id);
+        if (receiverSocketId) {
+            io.to(receiverSocketId).emit("newMessage", newMessage);
+        }
+
+        // Emit to the sender too (other tabs/devices)
+        const senderSocketId = getReceiverSocketId(id);
+        if (senderSocketId) {
+            io.to(senderSocketId).emit("newMessage", newMessage);
+        }
+        return response.status(200).json({ success: true, message: "Message sent" });
+    });
+};
 
 export const getMessages = (request,response) => {
     const { id } = request.params
