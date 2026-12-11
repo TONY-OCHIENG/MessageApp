@@ -77,8 +77,10 @@ export interface MessageAction{
     message: Message[],
     chats: Chats[],
     chatList: (sender_id: String) => Promise<void>,
-    sendMessage: (sender_id: String,message: FormData) => Promise<void>
-    getMessage: (sender_id: string, receiver_id: string) => Promise<void>;
+    sendMessage: (sender_id: String,message: FormData) => Promise<void>,
+    getMessage: (sender_id: string, receiver_id: string) => Promise<void>,
+    subscribeToMessage: (sender_id: String, reciever_id: String) => void,
+    unsubscribeToMessage:() => void
 }
 
 
