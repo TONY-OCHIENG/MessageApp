@@ -21,3 +21,5 @@ export function getReceiverSocketId(userId) {
 io.on("connection", (socket) => {
     console.log("user connected")
 })
+
+export { io, app, server };
