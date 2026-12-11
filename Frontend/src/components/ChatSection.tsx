@@ -29,7 +29,11 @@ const getDateLabel = (dateStr: string) => {
 };
 
 const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
-    const { message, getMessage } = useMessage();
+    const message = useMessage((s) => s.message);
+    const getMessage = useMessage((s) => s.getMessage);
+    const subscribeToMessage = useMessage((s) => s.subscribeToMessage);
+    const unsubscribeFromMessage = useMessage((s) => s.unsubscribeToMessage);
+    
     const bottomRef = useRef<HTMLDivElement>(null);
 
         useEffect(() => {
@@ -51,7 +55,9 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
     useEffect(() => {
         if (!userId || !receiverId) return;
         getMessage(userId, receiverId);
-    }, [userId, receiverId]);
+        subscribeToMessage()
+        return () => unsubscribeFromMessage();
+    }, [userId, receiverId,subscribeToMessage,unsubscribeFromMessage]);
 
     // keep the newest message in view
     useEffect(() => {
