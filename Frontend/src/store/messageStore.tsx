@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { MessageAction } from "../types/types";
+import type { Chats, MessageAction } from "../types/types";
 import { devtools } from "zustand/middleware";
 import axios from "axios";
 import toast from "react-hot-toast";
@@ -47,7 +47,9 @@ export const useMessage = create<MessageAction>()(
         },
         subscribeToMessage: () => {
             const socket = io(`${FILE_BASE_URL}`)
-            socket.on('newMessage', (newMessage) => {
+            socket.on("newMessage", (newMessage: Chats) => {
+                   console.log(newMessage)
+                   console.log("Hello")
                    set((state) => {
                     return { chats: [...state.chats, newMessage] };
                 });
