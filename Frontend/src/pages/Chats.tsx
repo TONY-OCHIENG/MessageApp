@@ -20,7 +20,7 @@ const Chats = () => {
     const { authenticateUser } = authStore()
     const { users, getusers, getsingleUser,user, } = userStore()
     const [checking, setChecking] = useState(true)
-    const { sendMessage ,getMessage,chatList,chats} = useMessage()
+    const { sendMessage ,getMessage,chatList,chats,subscribeToMessage} = useMessage()
 
      
   useEffect(() => {
@@ -65,7 +65,8 @@ const Chats = () => {
     useEffect(() => {
         if (!user_id || !selectedUser) return;
         getMessage(user_id, selectedUser);
-    }, [user_id, selectedUser]);
+        subscribeToMessage()
+    }, [user_id, selectedUser,subscribeToMessage]);
     const handleSendMessage = async ({ text, files }: { text: string; files: File[] }) => {
         if (!selectedUser || !user_id) return
         const formData = new FormData()
