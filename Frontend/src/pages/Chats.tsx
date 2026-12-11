@@ -8,7 +8,7 @@ import MessageInput from "../components/MessageInput"
 import ChatHeader from "../components/ChatHeader"
 import { useMessage } from "../store/messageStore"
 import ChatSection from "../components/ChatSection"
-import { io } from "socket.io-client"
+import { socket } from "../lib/Socket"
 
 const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
 
@@ -23,12 +23,20 @@ const Chats = () => {
     const { sendMessage ,getMessage,chatList,chats,subscribeToMessage} = useMessage()
 
      
-  useEffect(() => {
-    const socket = io(`${FILE_BASE_URL}`)
-    socket.on('connect',() => {
-      console.log("user connected")
-    })
-  },[])
+    useEffect(() => {
+        if (!user_id) return; // wait until the user is known
+
+        socket.io.opts.query = { userId: user_id };
+        socket.connect();
+
+        const onConnect = () => console.log("user connected", socket.id);
+        socket.on("connect", onConnect);
+
+        return () => {
+            socket.off("connect", onConnect);
+            socket.disconnect();
+        };
+    }, [user_id]);
 
     useEffect(() => {
         let cancelled = false
@@ -77,7 +85,7 @@ const Chats = () => {
         // Don't set Content-Type yourself; the browser adds the multipart boundary.
        await sendMessage(user_id,formData)
     }
-    
+
     if (checking) return <Loader />
     return (
         <div className="flex h-full w-[100%]">
