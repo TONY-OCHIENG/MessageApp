@@ -3,8 +3,10 @@ import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import authRouter from './routes/auth.routes.js'
 import actionRoutes from './routes/action.routes.js'
+import { app, server } from './lib/socket.js'
 
-const app = express()
+
+
 app.use(cookieParser())
 app.use(express.json())
 app.use(cors({
@@ -16,6 +18,6 @@ app.use("/api/v1",authRouter)
 app.use("/api/v1",actionRoutes)
 app.use(express.static('Backend/public'))
 
-app.listen(process.env.PORT,() => {
+server.listen(process.env.PORT,() => {
     console.log("Server is running")
 })
