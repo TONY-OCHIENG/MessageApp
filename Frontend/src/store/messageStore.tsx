@@ -49,7 +49,7 @@ export const useMessage = create<MessageAction>()(
             const socket = io(`${FILE_BASE_URL}`)
             socket.on('newMessage', (newMessage) => {
                    set((state) => {
-                    return { message: [...state.message, newMessage] };
+                    return { chats: [...state.chats, newMessage] };
                 });
             })
         },

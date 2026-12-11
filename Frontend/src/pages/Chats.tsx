@@ -77,6 +77,7 @@ const Chats = () => {
         // Don't set Content-Type yourself; the browser adds the multipart boundary.
        await sendMessage(user_id,formData)
     }
+    
     if (checking) return <Loader />
     return (
         <div className="flex h-full w-[100%]">
