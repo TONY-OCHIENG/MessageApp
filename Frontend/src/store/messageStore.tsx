@@ -5,6 +5,7 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { apiClient } from "../lib/ClientURL";
 import { io } from "socket.io-client";
+import { socket } from "../lib/Socket";
 const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
 
 export const useMessage = create<MessageAction>()(
@@ -46,14 +47,14 @@ export const useMessage = create<MessageAction>()(
             }
         },
         subscribeToMessage: () => {
-            const socket = io(`${FILE_BASE_URL}`)
+            socket.off("newMessage"); // avoid duplicate listeners
             socket.on("newMessage", (newMessage: Chats) => {
-                   console.log(newMessage)
-                   console.log("Hello")
-                   set((state) => {
-                    return { chats: [...state.chats, newMessage] };
+                console.log(newMessage);
+                set((state) => {
+                if (state.chats.some((c) => c.user_id === newMessage.user_id)) return state;
+                return { chats: [...state.chats, newMessage] };
                 });
-            })
+            });
         },
         unsubscribeToMessage: () => {
             
