@@ -57,7 +57,7 @@ export const useMessage = create<MessageAction>()(
             });
         },
         unsubscribeToMessage: () => {
-            
+            socket.off("newMessage");
         }
     }))
 )
