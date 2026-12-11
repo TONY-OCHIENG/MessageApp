@@ -1,4 +1,5 @@
 import database from "../database/db.js"
+import { getReceiverSocketId, io } from "../lib/socket.js"
 export const getusers = (request,response) => {
     const { id } = request.params
     try {
@@ -50,7 +51,11 @@ export const message = (request,response) => {
             if (error) return response.status(500).json({success: false, message: "Internal server error"})
             return response.status(200).json({success: true, message: "Message sent"})
         })
-
+        
+        const recieverID = getReceiverSocketId(receiver_id)
+        if(recieverID) {
+            io.to(recieverID).emit('newMessage',text)
+        }
     } catch (error) {
         console.log("Error in message controller ",error.message)
         return response.status(500).json({success: false, message: "Internal server error"})
