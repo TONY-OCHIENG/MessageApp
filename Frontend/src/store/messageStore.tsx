@@ -4,6 +4,8 @@ import { devtools } from "zustand/middleware";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { apiClient } from "../lib/ClientURL";
+import { io } from "socket.io-client";
+const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
 
 export const useMessage = create<MessageAction>()(
     devtools((set) => ({
@@ -43,5 +45,15 @@ export const useMessage = create<MessageAction>()(
                 set({ message: [] });
             }
         },
+        subscribeToMessage: () => {
+            const socket = io(`${FILE_BASE_URL}`)
+            socket.on('newMessage', (newMessage) => {
+                   set((state) => {
+                    return { message: [...state.message, newMessage] };
+                });
+            })
+        },
+        unsubscribeToMessage: () => {
+        }
     }))
 )
