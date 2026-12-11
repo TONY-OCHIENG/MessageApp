@@ -36,7 +36,7 @@ const Chats = () => {
             socket.off("connect", onConnect);
             socket.disconnect();
         };
-    }, [user_id]);
+    }, [user_id]); 
 
     useEffect(() => {
         let cancelled = false
