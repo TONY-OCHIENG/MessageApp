@@ -51,7 +51,7 @@ export const useMessage = create<MessageAction>()(
             socket.on("newMessage", (newMessage: Message) => {
                 console.log(newMessage);
                 set((state) => {
-                if (state.message.some((c) => c.sender_id=== newMessage.sender_id)) return state;
+                if (state.message.some((c) => c.id === newMessage.id)) return state;
                 return { message: [...state.message, newMessage] };
                 });
             });
