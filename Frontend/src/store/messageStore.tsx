@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Chats, MessageAction } from "../types/types";
+import type { Chats, Message, MessageAction } from "../types/types";
 import { devtools } from "zustand/middleware";
 import axios from "axios";
 import toast from "react-hot-toast";
@@ -48,11 +48,11 @@ export const useMessage = create<MessageAction>()(
         },
         subscribeToMessage: () => {
             socket.off("newMessage"); // avoid duplicate listeners
-            socket.on("newMessage", (newMessage: Chats) => {
+            socket.on("newMessage", (newMessage: Message) => {
                 console.log(newMessage);
                 set((state) => {
-                if (state.chats.some((c) => c.user_id === newMessage.user_id)) return state;
-                return { chats: [...state.chats, newMessage] };
+                if (state.message.some((c) => c.sender_id=== newMessage.sender_id)) return state;
+                return { message: [...state.message, newMessage] };
                 });
             });
         },

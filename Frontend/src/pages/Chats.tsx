@@ -8,7 +8,6 @@ import MessageInput from "../components/MessageInput"
 import ChatHeader from "../components/ChatHeader"
 import { useMessage } from "../store/messageStore"
 import ChatSection from "../components/ChatSection"
-import { socket } from "../lib/Socket"
 
 const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
 
