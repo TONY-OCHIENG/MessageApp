@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useMessage } from "../store/messageStore";
+import { socket } from "../lib/Socket";
 
 interface ChatSectionProps {
     userId: string;     // logged-in user (sender)
@@ -30,6 +31,21 @@ const getDateLabel = (dateStr: string) => {
 const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
     const { message, getMessage } = useMessage();
     const bottomRef = useRef<HTMLDivElement>(null);
+
+        useEffect(() => {
+        if (!userId) return; // wait until the user is known
+
+        socket.io.opts.query = { userId: userId };
+        socket.connect();
+
+        const onConnect = () => console.log("user connected", socket.id);
+        socket.on("connect", onConnect);
+
+        return () => {
+            socket.off("connect", onConnect);
+            socket.disconnect();
+        };
+    }, [userId]); 
 
     // load the conversation whenever the chat partner changes
     useEffect(() => {

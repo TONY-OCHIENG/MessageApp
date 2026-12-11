@@ -22,21 +22,6 @@ const Chats = () => {
     const [checking, setChecking] = useState(true)
     const { sendMessage ,getMessage,chatList,chats,subscribeToMessage} = useMessage()
 
-     
-    useEffect(() => {
-        if (!user_id) return; // wait until the user is known
-
-        socket.io.opts.query = { userId: user_id };
-        socket.connect();
-
-        const onConnect = () => console.log("user connected", socket.id);
-        socket.on("connect", onConnect);
-
-        return () => {
-            socket.off("connect", onConnect);
-            socket.disconnect();
-        };
-    }, [user_id]); 
 
     useEffect(() => {
         let cancelled = false
