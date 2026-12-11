@@ -3,8 +3,7 @@ import { Outlet, useNavigate } from "react-router-dom"
 import { authStore } from '../store/authStore'
 import Loader from '../components/Loader'
 import { Bot, MessageCircle, Users2Icon } from 'lucide-react'
-import { io } from 'socket.io-client';
-const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 
 const Chat = () => {
   const navigate = useNavigate()
@@ -12,12 +11,7 @@ const Chat = () => {
   const [checking, setChecking] = useState(true)
   const [userId, setUserId] = useState<String | null>(null)
   
-  useEffect(() => {
-    const socket = io(`${FILE_BASE_URL}`)
-    socket.on('connect',() => {
-      console.log("user connected")
-    })
-  },[])
+
   useEffect(() => {
     let cancelled = false
 

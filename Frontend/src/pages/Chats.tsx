@@ -8,6 +8,7 @@ import MessageInput from "../components/MessageInput"
 import ChatHeader from "../components/ChatHeader"
 import { useMessage } from "../store/messageStore"
 import ChatSection from "../components/ChatSection"
+import { io } from "socket.io-client"
 
 const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
 
@@ -20,6 +21,14 @@ const Chats = () => {
     const { users, getusers, getsingleUser,user, } = userStore()
     const [checking, setChecking] = useState(true)
     const { sendMessage ,getMessage,chatList,chats} = useMessage()
+
+     
+  useEffect(() => {
+    const socket = io(`${FILE_BASE_URL}`)
+    socket.on('connect',() => {
+      console.log("user connected")
+    })
+  },[])
 
     useEffect(() => {
         let cancelled = false
