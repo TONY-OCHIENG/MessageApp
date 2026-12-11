@@ -15,7 +15,7 @@ const io = new Server(server, {
 // { userId: Set<socketId> } so multiple tabs/devices work
 const userSocketMap = {};
 
-export function getReceiverSocketIds(userId) {
+export function getReceiverSocketId(userId) {
   return userSocketMap[String(userId)] ?? new Set();
 }
 
