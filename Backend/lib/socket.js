@@ -29,6 +29,10 @@ io.on("connection", (socket) => {
         userSocketMap[key].add(socket.id);
     }
 
+    // io.emit() is used to send events to all the connected clients
+    io.emit("getOnlineUsers", Object.keys(userSocketMap));
+
+
     socket.on("disconnect", () => {
         if (!userId) return;
         const key = String(userId);
