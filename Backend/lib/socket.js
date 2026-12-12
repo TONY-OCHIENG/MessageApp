@@ -30,7 +30,7 @@ io.on("connection", (socket) => {
     }
 
     // io.emit() is used to send events to all the connected clients
-    io.emit("getOnlineUsers", Object.keys(userSocketMap));
+    io.emit("onlineUser", Object.keys(userSocketMap));
 
 
     socket.on("disconnect", () => {
