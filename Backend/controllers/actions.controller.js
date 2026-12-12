@@ -57,24 +57,25 @@ export const message = (request, response) => {
         }
 
         // Build the object the client expects
-        const newMessage = {
-            // match whatever key your Chats type uses
-            sender_id: id,
-            receiver_id,
+       const newMessage = {
+            id: result.insertId,
+            sender_id: Number(id),
+            receiver_id: Number(receiver_id),
             text,
             file: filename,
-            createdAt: new Date().toISOString(),
+            is_read: 0,
+            created_at: new Date().toISOString(),
         };
 
         // Emit to the receiver
         const receiverSocketId = getReceiverSocketId(receiver_id);
         if (receiverSocketId) {
-            io.to(receiverSocketId).emit("newMessage", newMessage);
+            io.to(receiverSocketId).emit("message", newMessage);
         }
         // Emit to the sender too (other tabs/devices)
         const senderSocketId = getReceiverSocketId(id);
         if (senderSocketId) {
-            io.to(senderSocketId).emit("newMessage", newMessage);
+            io.to(senderSocketId).emit("message", newMessage);
         }
         return response.status(200).json({ success: true, message: "Message sent" });
     });

@@ -44,6 +44,8 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
 
         const onConnect = () => console.log("user connected", socket.id);
         socket.on("connect", onConnect);
+        socket.on("connect_error", (err) => console.log("socket error", err.message));
+        socket.onAny((event, ...args) => console.log("event:", event, args));
 
         return () => {
             socket.off("connect", onConnect);
