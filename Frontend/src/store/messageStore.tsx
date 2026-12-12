@@ -46,14 +46,15 @@ export const useMessage = create<MessageAction>()(
             }
         },
 
-      subscribeToMessage: () => {
-            socket.off("message"); // avoid duplicate listeners
+       subscribeToMessage: (receiverId: String) => {
+            socket.off("newMessage");
+            socket.on("newMessage", (msg) => {
+                const partner = String(receiverId);
+                if (String(msg.sender_id) !== partner && String(msg.receiver_id) !== partner) return;
 
-            socket.on("message", (newMessage) => {
-                console.log("received:", newMessage);
                 set((state) => {
-                    if (state.message.some((m) => m.id === newMessage.id)) return state;
-                    return { message: [...state.message, newMessage] };
+                    if (state.message.some((m) => m.id === msg.id)) return state;
+                    return { message: [...state.message, msg] };
                 });
             });
         },

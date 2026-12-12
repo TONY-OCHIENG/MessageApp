@@ -57,7 +57,7 @@ const Chats = () => {
     useEffect(() => {
         if (!user_id || !selectedUser) return;
         getMessage(user_id, selectedUser);
-        subscribeToMessage()
+        subscribeToMessage(selectedUser)
     }, [user_id, selectedUser,subscribeToMessage]);
     const handleSendMessage = async ({ text, files }: { text: string; files: File[] }) => {
         if (!selectedUser || !user_id) return

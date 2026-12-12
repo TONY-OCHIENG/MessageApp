@@ -57,7 +57,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
     useEffect(() => {
         if (!userId || !receiverId) return;
         getMessage(userId, receiverId);
-        subscribeToMessage()
+        subscribeToMessage(receiverId)
         return () => unsubscribeFromMessage();
     }, [userId, receiverId,subscribeToMessage,unsubscribeFromMessage]);
 
