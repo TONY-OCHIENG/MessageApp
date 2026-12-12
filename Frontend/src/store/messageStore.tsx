@@ -49,6 +49,7 @@ export const useMessage = create<MessageAction>()(
        subscribeToMessage: (receiverId: String) => {
             socket.off("message");
             socket.on("message", (msg) => {
+                console.log(msg)
                 const partner = String(receiverId);
                 if (String(msg.sender_id) !== partner && String(msg.receiver_id) !== partner) return;
 
