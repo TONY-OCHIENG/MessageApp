@@ -75,8 +75,10 @@ export interface Chats{
     last_time: string 
 }
 export interface MessageAction{
+    onlineuser: String[],
     message: Message[],
     chats: Chats[],
+    setonlineUser: (id: String[]) => void,
     chatList: (sender_id: String) => Promise<void>,
     sendMessage: (sender_id: String,message: FormData) => Promise<void>,
     getMessage: (sender_id: string, receiver_id: string) => Promise<void>,

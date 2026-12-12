@@ -11,6 +11,8 @@ export const useMessage = create<MessageAction>()(
     devtools((set) => ({
         message: [],
         chats: [],
+        onlineuser: [],
+        setonlineUser: (ids) => set({ onlineuser: ids }),
         chatList: async (user_id: String): Promise<void> => {
             try {
                 const response = await apiClient.get(`/api/v1/chatList/${user_id}`)
