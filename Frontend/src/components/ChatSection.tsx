@@ -36,7 +36,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
     
     const bottomRef = useRef<HTMLDivElement>(null);
 
-        useEffect(() => {
+    useEffect(() => {
         if (!userId) return; // wait until the user is known
 
         socket.io.opts.query = { userId: userId };
@@ -63,7 +63,6 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
     useEffect(() => {
         bottomRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [message]);
-
     return (
         <section className="mt-10 flex h-full w-full flex-col">
             {/* messages */}

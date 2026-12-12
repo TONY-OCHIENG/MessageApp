@@ -1,12 +1,11 @@
 import { create } from "zustand";
-import type { Chats, Message, MessageAction } from "../types/types";
+import type { MessageAction } from "../types/types";
 import { devtools } from "zustand/middleware";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { apiClient } from "../lib/ClientURL";
-import { io } from "socket.io-client";
 import { socket } from "../lib/Socket";
-const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 
 export const useMessage = create<MessageAction>()(
     devtools((set) => ({
@@ -46,13 +45,16 @@ export const useMessage = create<MessageAction>()(
                 set({ message: [] });
             }
         },
-        subscribeToMessage: () => {
+
+      subscribeToMessage: () => {
             socket.off("newMessage"); // avoid duplicate listeners
-            socket.on("newMessage", (newMessage: Message) => {
-                console.log(newMessage);
+
+            socket.on("newMessage", (newMessage) => {
+                console.log("received:", newMessage);
+
                 set((state) => {
-                if (state.message.some((c) => c.id === newMessage.id)) return state;
-                return { message: [...state.message, newMessage] };
+                    if (state.message.some((m) => m.id === newMessage.id)) return state;
+                    return { message: [...state.message, newMessage] };
                 });
             });
         },

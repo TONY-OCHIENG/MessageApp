@@ -71,7 +71,6 @@ export const message = (request, response) => {
         if (receiverSocketId) {
             io.to(receiverSocketId).emit("newMessage", newMessage);
         }
-
         // Emit to the sender too (other tabs/devices)
         const senderSocketId = getReceiverSocketId(id);
         if (senderSocketId) {
