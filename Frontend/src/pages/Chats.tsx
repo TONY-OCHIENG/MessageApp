@@ -8,6 +8,7 @@ import MessageInput from "../components/MessageInput"
 import ChatHeader from "../components/ChatHeader"
 import { useMessage } from "../store/messageStore"
 import ChatSection from "../components/ChatSection"
+import { socket } from "../lib/Socket"
 
 const FILE_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
 
@@ -20,6 +21,23 @@ const Chats = () => {
     const { users, getusers, getsingleUser,user, } = userStore()
     const [checking, setChecking] = useState(true)
     const { sendMessage ,getMessage,chatList,chats,subscribeToMessage} = useMessage()
+    const onlineUsers = useMessage((s) => s.onlineuser)
+    const setOnlineUsers = useMessage((s) => s.setonlineUser)
+    const isOnline = onlineUsers.includes(String(selectedUser))
+
+    useEffect(() => {
+        if (!user_id) return
+
+        socket.io.opts.query = { userId: user_id }
+        socket.on("onlineUsers", setOnlineUsers) // listen before connecting
+        socket.connect()
+
+        return () => {
+            socket.off("onlineUsers", setOnlineUsers)
+            socket.disconnect()
+            setOnlineUsers([])
+        }
+    }, [user_id, setOnlineUsers])
 
 
     useEffect(() => {

@@ -33,7 +33,7 @@ export default function ChatHeader({
   firstName,
   lastName,
   profile,
-  isOnline = false,
+  isOnline,
   lastSeen,
 }: ChatHeaderProps) {
   return (
