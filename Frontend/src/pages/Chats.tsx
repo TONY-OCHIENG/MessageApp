@@ -156,6 +156,7 @@ const Chats = () => {
                                 lastName={item.lastName}
                                 profile={item.profile}
                                 lastSeen={item.lastSeen}
+                                isOnline={isOnline}
                             />
                             <div className="flex-1 w-full h-[50%] bg-stone-200 scrollbar-none overflow-y-auto">                                
                              <ChatSection userId={user_id} receiverId={selectedUser} />
