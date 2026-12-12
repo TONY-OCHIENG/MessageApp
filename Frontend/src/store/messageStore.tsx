@@ -47,8 +47,8 @@ export const useMessage = create<MessageAction>()(
         },
 
        subscribeToMessage: (receiverId: String) => {
-            socket.off("newMessage");
-            socket.on("newMessage", (msg) => {
+            socket.off("message");
+            socket.on("message", (msg) => {
                 const partner = String(receiverId);
                 if (String(msg.sender_id) !== partner && String(msg.receiver_id) !== partner) return;
 
@@ -59,7 +59,7 @@ export const useMessage = create<MessageAction>()(
             });
         },
         unsubscribeToMessage: () => {
-            socket.off("newMessage");
+            socket.off("message");
         }
     }))
 )
