@@ -1,6 +1,7 @@
 import { Server } from "socket.io";
 import http from "http";
-import express from "express";
+import express, { response } from "express";
+import database from "../database/db.js";
 
 const app = express();
 const server = http.createServer(app);
@@ -22,7 +23,7 @@ export function getReceiverSocketId(userId) {
 io.on("connection", (socket) => {
     const userId = socket.handshake.query.userId;
     console.log("connected:", socket.id, "user:", userId);
-
+    
     if (userId) {
         const key = String(userId);
         if (!userSocketMap[key]) userSocketMap[key] = new Set();
@@ -38,6 +39,11 @@ io.on("connection", (socket) => {
         const key = String(userId);
         userSocketMap[key]?.delete(socket.id);
         if (userSocketMap[key]?.size === 0) delete userSocketMap[key];
+
+        const updateLastSeen = "UPDATE users SET lastSeen = NOW() WHERE user_id = ?"
+        database.query(updateLastSeen,[userId],(erro, result) => {
+          if (erro) return console.log("last seen error ", erro.message)
+        })
     });
 });
 
