@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useMessage } from "../store/messageStore";
 import { socket } from "../lib/Socket";
+import { Check, CheckCheck } from "lucide-react";
 
 interface ChatSectionProps {
     userId: string;     // logged-in user (sender)
@@ -112,7 +113,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
                                 {m.text && <p className="whitespace-pre-wrap break-words">{m.text}</p>}
 
                                 <span
-                                    className={`mt-1 block text-right text-[11px] ${
+                                    className={`mt-1 block text-right text-[11px] flex items-center justify-between ${
                                         mine ? "text-blue-100" : "text-gray-500"
                                     }`}
                                 >
@@ -120,7 +121,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
                                         hour: "2-digit",
                                         minute: "2-digit",
                                     })}
-                                    {mine && (m.is_read ? " · Read" : " · Sent")}
+                                    {mine && (m.is_read ?<CheckCheck className="h-3 text-blue-300 w-3"/> : <Check className="h-3 text-gray-400 w-3"/>)}
                                 </span>
                             </div>
                         </div>
