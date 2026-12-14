@@ -80,6 +80,7 @@ export interface MessageAction{
     chats: Chats[],
     setonlineUser: (id: String[]) => void,
     chatList: (sender_id: String) => Promise<void>,
+    readMessage: (reciever_id: string) => Promise<void>,
     sendMessage: (sender_id: String,message: FormData) => Promise<void>,
     getMessage: (sender_id: string, receiver_id: string) => Promise<void>,
     subscribeToMessage: (recieverID: String) => void,

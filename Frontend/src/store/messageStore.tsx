@@ -47,21 +47,27 @@ export const useMessage = create<MessageAction>()(
                 set({ message: [] });
             }
         },
-
-       subscribeToMessage: (receiverId: String) => {
-            socket.off("message");
-            socket.on("message", (msg) => {
-                const partner = String(receiverId);
-                if (String(msg.sender_id) !== partner && String(msg.receiver_id) !== partner) return;
-
-                set((state) => {
-                    if (state.message.some((m) => m.id === msg.id)) return state;
-                    return { message: [...state.message, msg] };
-                });
-            });
+        readMessage: async (reciever_id: String): Promise<void> => {
+            try {
+                
+            } catch (error) {
+                
+            }
         },
-        unsubscribeToMessage: () => {
-            socket.off("message");
-        }
+        subscribeToMessage: (receiverId: String) => {
+                socket.off("message");
+                socket.on("message", (msg) => {
+                    const partner = String(receiverId);
+                    if (String(msg.sender_id) !== partner && String(msg.receiver_id) !== partner) return;
+
+                    set((state) => {
+                        if (state.message.some((m) => m.id === msg.id)) return state;
+                        return { message: [...state.message, msg] };
+                    });
+                });
+            },
+            unsubscribeToMessage: () => {
+                socket.off("message");
+            }
     }))
 )
