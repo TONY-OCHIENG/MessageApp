@@ -31,6 +31,7 @@ const getDateLabel = (dateStr: string) => {
 const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
     const message = useMessage((s) => s.message);
     const getMessage = useMessage((s) => s.getMessage);
+    const readMessage = useMessage((s) => s.readMessage)
     const subscribeToMessage = useMessage((s) => s.subscribeToMessage);
     const unsubscribeFromMessage = useMessage((s) => s.unsubscribeToMessage);
     
@@ -58,6 +59,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
         if (!userId || !receiverId) return;
         getMessage(userId, receiverId);
         subscribeToMessage(receiverId)
+        readMessage(receiverId)
         return () => unsubscribeFromMessage();
     }, [userId, receiverId,subscribeToMessage,unsubscribeFromMessage]);
 

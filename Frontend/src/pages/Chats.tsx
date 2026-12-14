@@ -20,7 +20,7 @@ const Chats = () => {
     const { authenticateUser } = authStore()
     const { users, getusers, getsingleUser,user, } = userStore()
     const [checking, setChecking] = useState(true)
-    const { sendMessage ,getMessage,chatList,chats,subscribeToMessage} = useMessage()
+    const { sendMessage ,getMessage,chatList,chats,subscribeToMessage,readMessage} = useMessage()
     const onlineUsers = useMessage((s) => s.onlineuser)
     const setOnlineUsers = useMessage((s) => s.setonlineUser)
     const isOnline = onlineUsers.includes(String(selectedUser))
@@ -76,6 +76,7 @@ const Chats = () => {
         if (!user_id || !selectedUser) return;
         getMessage(user_id, selectedUser);
         subscribeToMessage(selectedUser)
+        readMessage(selectedUser)
     }, [user_id, selectedUser,subscribeToMessage]);
     const handleSendMessage = async ({ text, files }: { text: string; files: File[] }) => {
         if (!selectedUser || !user_id) return

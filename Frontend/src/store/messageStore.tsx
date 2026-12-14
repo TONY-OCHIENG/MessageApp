@@ -49,7 +49,8 @@ export const useMessage = create<MessageAction>()(
         },
         readMessage: async (reciever_id: String): Promise<void> => {
             try {
-                await apiClient.put(`/api/v1/readMessage/${reciever_id}`)
+                const response = await apiClient.put(`/api/v1/readMessage/${reciever_id}`)
+                console.log(response)
             } catch (error) {
                 console.log("Failed to read message",error)
             }
