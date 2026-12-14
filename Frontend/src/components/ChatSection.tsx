@@ -62,7 +62,7 @@ const ChatSection = ({ userId, receiverId }: ChatSectionProps) => {
         subscribeToMessage(receiverId)
         readMessage(receiverId)
         return () => unsubscribeFromMessage();
-    }, [userId, receiverId,subscribeToMessage,unsubscribeFromMessage]);
+    }, [userId, receiverId,subscribeToMessage,unsubscribeFromMessage,readMessage]);
 
     // keep the newest message in view
     useEffect(() => {
