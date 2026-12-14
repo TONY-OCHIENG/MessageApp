@@ -157,7 +157,7 @@ export const getChatList = (request,response) => {
 export const readMessages = (request,response) => {
     const { id } = request.params
     try {
-        const readMessage = "UPDATE messages SET is_read = TRUE WHERE reciever_id = ?"
+        const readMessage = "UPDATE messages SET is_read = TRUE WHERE receiver_id = ?"
         database.query(readMessage, [id], (error, result) => {
             if (error) return response.status(500).json({success: false, message: "Internal server error"})
             return response.status(200).json({success: true})
